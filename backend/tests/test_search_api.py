@@ -71,3 +71,45 @@ def test_rate_limit(settings):
     with TestClient(create_app(settings)) as client:
         codes = [client.get("/api/health").status_code for _ in range(5)]
     assert codes == [200, 200, 200, 429, 429]
+
+
+# ---- regressões da revisão de lançamento
+def _u(i, name, type_, services):
+    return dict(id=i, cnes=i, name=name, type=type_, address="Rua X", neighborhood="B", phone="1", schedule="s",
+                lat=-8.0, lng=-34.9, geo_source="official", services=services, before_visit=None)
+
+
+def test_palavra_saude_nao_polui_resultados():
+    base = [
+        _u("1", "CAPS Esperança", "CAPS", ["Saúde Mental"]),
+        _u("2", "Centro de Saúde Boa Vista", "Centro de Saúde", ["Saúde Bucal"]),
+        _u("3", "USF Torrões", "USF", ["Atenção Básica", "Vacinação"]),
+    ]
+    assert names(search_units(base, "saúde mental")) == ["CAPS Esperança"]
+    assert names(search_units(base, "saude bucal")) == ["Centro de Saúde Boa Vista"]
+
+
+def test_consulta_de_uma_letra_nao_casa_com_tudo():
+    base = [_u("1", "CAPS Esperança", "CAPS", ["Saúde Mental"]), _u("2", "USF Torrões", "USF", ["Vacinação"])]
+    assert search_units(base, "e")[0] == 2  # tratada como busca vazia (lista tudo), não como filtro
+
+
+def test_status_nao_afirma_funcionamento(settings):
+    base = units(settings)[0]
+    from app.search import public_unit
+    assert public_unit(base)["status"] == "unknown"
+
+
+def test_admin_recusa_token_fraco(settings):
+    settings.admin_token = "troque-por-um-segredo-longo"
+    with TestClient(create_app(settings)) as client:
+        assert client.post("/api/admin/sync", headers={"X-Admin-Token": "troque-por-um-segredo-longo"}).status_code == 403
+    settings.admin_token = "curto"
+    with TestClient(create_app(settings)) as client:
+        assert client.post("/api/admin/sync", headers={"X-Admin-Token": "curto"}).status_code == 403
+
+
+def test_cabecalhos_de_seguranca(settings):
+    with TestClient(create_app(settings)) as client:
+        h = client.get("/api/health").headers
+    assert h["x-frame-options"] == "DENY" and "frame-ancestors 'none'" in h["content-security-policy"]

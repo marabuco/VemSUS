@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     ckan_api_path: str = "/api/3/action"
     ckan_resource_id: str = "c960077b-640c-4cbc-9fac-01be82bf54d9"
     ckan_api_token: str | None = None  # NUNCA vai para o frontend
+    # Datasets complementares (opcional): "resource_id:Tipo,resource_id:Tipo". Eles não têm a coluna tipo_unidade,
+    # então o tipo informado vale para todas as linhas do recurso. Ver docs/FONTES_DE_DADOS.md antes de ligar.
+    ckan_extra_resources: str = ""
+    ckan_dataset_slug: str = "rede-de-atencao-a-saude-no-recife"  # usado para achar o resource atual se o ID mudar
     ckan_page_size: int = 1000
     ckan_timeout_s: float = 30.0
 
@@ -41,6 +45,15 @@ class Settings(BaseSettings):
 
     # Tipos que existem no dataset mas não são unidades de atendimento
     exclude_type_patterns: str = "academia da cidade"
+
+    @property
+    def extra_resources(self) -> list[tuple[str, str]]:
+        out = []
+        for part in self.ckan_extra_resources.split(","):
+            rid, _, tipo = part.strip().partition(":")
+            if rid.strip():
+                out.append((rid.strip(), tipo.strip()))
+        return out
 
     @property
     def cors_origins(self) -> list[str]:

@@ -4,7 +4,7 @@ import logging
 
 import httpx
 
-from .ckan import fetch_all_records
+from .ckan import CkanError, fetch_all_records, fetch_main_records
 from .config import Settings
 from .db import Database
 from .geo import Geocoder
@@ -26,8 +26,26 @@ async def run_sync(
         log_id = db.log_start()
         diag: dict | None = None
         try:
-            records = await fetch_all_records(settings, ckan_transport)
+            records, fetched = await fetch_main_records(settings, ckan_transport)  # se tudo falhar, mantém o snapshot
+            if fetched["via"] != "datastore":
+                log.warning("dataset principal obtido por %s (%s): atualize o .env se for ID novo", fetched["via"], fetched)
+            extras_failed: list[str] = []
+            for rid, tipo in settings.extra_resources:  # complementares: se falharem, o sync segue sem eles
+                try:
+                    rows = await fetch_all_records(settings, ckan_transport, rid)
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("recurso complementar %s indisponível: %s", rid, exc)
+                    extras_failed.append(rid)
+                    continue
+                for r in rows:
+                    if not str(r.get("tipo_unidade") or "").strip():
+                        r["tipo_unidade"] = tipo
+                    r["__extra"] = True  # só para o diagnóstico: quantas unidades só existem nos complementares
+                records.extend(rows)  # depois do principal: em CNES repetido, o cadastro principal prevalece
             units, diag = normalize_records(records, settings)
+            diag["extra_resources_failed"] = extras_failed
+            diag["fetched"] = fetched  # via: datastore | datastore-atual | csv
+            diag["resource_id_used"] = fetched["resource_id"]  # se diferir do CKAN_RESOURCE_ID, atualize o .env
             if not units:
                 raise RuntimeError("Nenhuma unidade válida após a normalização.")
 

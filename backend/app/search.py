@@ -5,7 +5,7 @@ import math
 from .normalize import NO_ADDRESS, fold
 from .synonyms import SERVICE_SYNONYMS
 
-STOPWORDS = {"de", "da", "do", "das", "dos", "e", "em", "na", "no", "para", "por", "um", "uma", "com", "perto"}
+STOPWORDS = {"de", "da", "do", "das", "dos", "e", "em", "na", "no", "para", "por", "um", "uma", "com", "perto", "saude"}
 CHILD_SERVICES = {"Saúde da Criança", "Vacinação", "Puericultura", "Saúde Bucal"}
 
 
@@ -19,6 +19,8 @@ def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 def _terms(query: str) -> tuple[str, list[str], set[str]]:
     """(frase normalizada, palavras, serviços implícitos). Aceita 'dentista', 'saude mental', 'vacina crianca'."""
     phrase = fold(query)
+    if len(phrase) < 2:  # "e", "a"... casariam com quase tudo
+        phrase = ""
     words = [w for w in phrase.split(" ") if len(w) >= 2 and w not in STOPWORDS]
     wanted: set[str] = set(SERVICE_SYNONYMS.get(phrase, []))
     for w in words:
@@ -97,6 +99,7 @@ def public_unit(u: dict) -> dict:
         "id": u["id"], "cnes": u.get("cnes"), "name": u["name"], "type": u["type"], "address": u["address"],
         "neighborhood": u.get("neighborhood") or "", "phone": u.get("phone") or None,
         "schedule": u.get("schedule") or None, "lat": u["lat"], "lng": u["lng"], "services": u["services"],
-        "beforeVisit": u.get("before_visit") or None, "status": "active",
+        "beforeVisit": u.get("before_visit") or None,
+        "status": "unknown",  # o dataset não informa se a unidade está funcionando hoje
         "dataSource": "official", "geoSource": u["geo_source"],
     }

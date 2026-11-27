@@ -1,5 +1,5 @@
-fastapi>=0.110
-uvicorn[standard]>=0.29
-httpx>=0.27
-pydantic-settings>=2.2
-pytest>=8
+# Versões testadas (12 testes passando). Atualize de propósito, não por acidente.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+httpx==0.28.1
+pydantic-settings==2.16.3
