@@ -11,6 +11,18 @@ A API de geolocalização do navegador (`navigator.geolocation`, usada para "per
 | **Subdomínio oficial `…recife.pe.gov.br`** | Se o VemSUS virar iniciativa da Prefeitura/Secretaria de Saúde | Só a própria prefeitura (Emprel/Sesau) concede. É o caminho de maior credibilidade; vale procurar o *Hacker Cidadão* / *Inovação Aberta* do Recife |
 | `.gov.br` / `.saude.gov.br` | — | Reservados a órgãos de governo; não use nada que imite domínio oficial |
 
+## Testar agora, sem comprar domínio (URL temporária com HTTPS)
+**Caminho mais simples: Vercel** (`https://nome.vercel.app`, grátis para uso pessoal), com passo a passo em **`docs/VERCEL.md`**.
+Ela roda a API em JavaScript (sem Docker, sem Python). As opções abaixo usam o backend Python/Docker.
+
+| Caminho | Como | Limites |
+|---|---|---|
+| **Render (plano Free)** → `https://vemsus.onrender.com` | Suba o projeto no GitHub → Render → *New › Web Service* → *Docker* → defina as variáveis do `.env` no painel (`CKAN_API_TOKEN`, `ADMIN_TOKEN`, `NOMINATIM_USER_AGENT`, `ALLOWED_ORIGINS=https://SEU-SERVICO.onrender.com`). Health check: `/api/health` | Dorme após 15 min sem acesso (volta em ~1 min); disco **efêmero**: o SQLite some a cada reinício, mas o app refaz a sincronização sozinho ao subir (por uns instantes `/api/meta` mostra `ready:false`). Bom para demonstração, não para divulgação |
+| **Cloudflare Tunnel rápido** → `https://algo-aleatorio.trycloudflare.com` | No seu computador: rode o backend (`uvicorn ... --port 8000`) e, em outro terminal, `cloudflared tunnel --url http://localhost:8000` | Só enquanto o seu computador e o comando estiverem ligados; URL muda a cada vez; sem garantia de disponibilidade. Ótimo para mostrar a alguém e testar o botão "perto de você" no celular |
+| VPS + `deploy/` | Passos abaixo, usando o IP/domínio que o provedor der | Precisa de um nome de domínio para o certificado HTTPS (Caddy) |
+
+Qualquer um dos três dá HTTPS, necessário para a geolocalização funcionar. Confira preços e limites atuais nas páginas dos provedores antes de decidir.
+
 ## Cuidado de marca e responsabilidade
 "SUS" é marca do Ministério da Saúde. Enquanto o app for independente, deixe explícito no site e no domínio/rodapé: **"Iniciativa independente, não oficial. Dados: Prefeitura do Recife (ODbL)."** O app orienta, não substitui o serviço de saúde — mantenha o aviso do SAMU 192. Vale uma consulta jurídica antes de divulgar amplamente.
 
@@ -23,6 +35,11 @@ A API de geolocalização do navegador (`navigator.geolocation`, usada para "per
 6. Agende backup do volume `vemsus-data` (opcional: o dado se reconstrói do portal com `POST /api/admin/sync`).
 
 ## Checklist antes de divulgar
+- [ ] `docker compose build` concluindo sem erro no seu computador (aqui validei `pnpm install --frozen-lockfile`, `tsc`, `vite build` e a API, mas **não** consegui rodar o Docker)
+- [ ] Revisar `docs/FONTES_DE_DADOS.md` e decidir sobre os datasets complementares (USF / Especializadas)
+- [ ] Primeiro sync real feito; `/api/admin/diagnostico` conferido (`unmapped_type_values`, `coords_invalid`)
+- [ ] `frontend/.figma/make/site.json`: trocar `"robots": {"index": false}` para permitir indexação **quando for divulgar** (hoje o site manda `noindex` e `Disallow: /`)
+- [ ] Telas ligadas a `searchUnits`/`fetchMeta`, aviso "localização aproximada" e crédito da fonte + data da atualização no rodapé
 - [ ] Token anterior revogado se esteve no front/Git
 - [ ] Tiles de mapa com provedor adequado ao volume de acessos
 - [ ] Página "Sobre/Privacidade" com fonte, licença ODbL, data da última atualização (`/api/meta`) e aviso de "independente"
