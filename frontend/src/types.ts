@@ -45,8 +45,6 @@ export interface HealthUnit {
   status: 'active' | 'unknown';
   cnes?: string;
   geoSource?: 'official' | 'geocoded'; // 'geocoded' = posição aproximada (avisar o usuário)
-  distanceKm?: number; // calculado pelo servidor quando a localização é enviada
-  dataSource: 'official' | 'mock';
 }
 
 export interface AppState {
@@ -62,7 +60,6 @@ export interface AppState {
   view: 'home' | 'results' | 'unit' | 'samu' | 'about' | 'privacy';
   loading: boolean;
   error: string | null;
-  mockMode: boolean;
   accessibilitySettings: {
     fontSize: 'normal' | 'large' | 'xlarge';
     highContrast: boolean;
@@ -85,6 +82,5 @@ export type AppAction =
   | { type: 'SET_VIEW'; payload: AppState['view'] }
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'SET_ERROR'; payload: string | null }
-  | { type: 'SET_MOCK_MODE'; payload: boolean }
   | { type: 'SET_ACCESSIBILITY'; payload: Partial<AppState['accessibilitySettings']> }
   | { type: 'SEARCH' };
