@@ -2,13 +2,18 @@ services:
   app:
     build: { context: .., dockerfile: Dockerfile }
     env_file: ../backend/.env
+    # `environment` vence o env_file. Sem isso, o TRUST_PROXY=false do .env.example faria todos os
+    # visitantes parecerem ter o IP do Caddy e dividirem o mesmo limite de requisições.
+    environment:
+      TRUST_PROXY: "true"
+      DATABASE_PATH: /data/vemsus.db
     volumes: [ "vemsus-data:/data" ]
     restart: unless-stopped
   caddy:
     image: caddy:2
     ports: [ "80:80", "443:443" ]
-    environment: [ "DOMAIN=${DOMAIN}" ]
+    environment: [ "DOMAIN=${DOMAIN:?defina DOMAIN, ex.: DOMAIN=vemsus.com.br docker compose up -d --build}" ]
     volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data" ]
-    depends_on: [ app ]
+    depends_on: { app: { condition: service_healthy } }
     restart: unless-stopped
 volumes: { vemsus-data: {}, caddy-data: {} }
