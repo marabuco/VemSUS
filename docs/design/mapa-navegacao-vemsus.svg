@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="'Helvetica Neue', Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="1200" height="900" fill="#F2F4F3"/>
+
+  <!-- Header bar -->
+  <rect width="1200" height="56" fill="#008C45"/>
+  <rect x="0" y="56" width="1200" height="4" fill="#006B35"/>
+
+  <!-- Logo mark -->
+  <rect x="32" y="12" width="32" height="32" fill="white" opacity="0.2"/>
+  <circle cx="48" cy="28" r="9" fill="white"/>
+
+  <!-- Title -->
+  <text x="76" y="24" font-size="18" font-weight="700" fill="white" letter-spacing="-0.3">VemSUS</text>
+  <text x="76" y="42" font-size="11" fill="rgba(255,255,255,0.75)" letter-spacing="0.5" font-family="'Courier New', monospace">MAPA DE NAVEGAÇÃO — ARQUITETURA DE INFORMAÇÃO</text>
+
+  <!-- Date -->
+  <text x="1168" y="33" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="end" font-family="'Courier New', monospace">Recife, PE · 2026</text>
+
+  <!-- ═══════════════════════════════════════════
+       TELAS — POSIÇÕES
+  ════════════════════════════════════════════ -->
+
+  <!-- ① TELA INICIAL (centro-topo) -->
+  <g id="home">
+    <rect x="470" y="90" width="260" height="130" fill="white" stroke="#008C45" stroke-width="2.5"/>
+    <rect x="470" y="90" width="260" height="32" fill="#008C45"/>
+    <text x="482" y="111" font-size="13" font-weight="700" fill="white">① Tela Inicial</text>
+    <text x="722" y="111" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="end" font-family="'Courier New', monospace">ENTRADA</text>
+    <text x="482" y="141" font-size="11" fill="#26332D" font-weight="700">O que você precisa?</text>
+    <rect x="482" y="148" width="140" height="10" rx="0" fill="#DDF4E7" stroke="#008C45" stroke-width="1"/>
+    <text x="482" y="157" font-size="8" fill="#4A5F53" font-family="'Courier New', monospace">Campo de busca</text>
+    <text x="640" y="157" font-size="8" fill="#008C45" font-family="'Courier New', monospace" text-anchor="end">+ Localização</text>
+    <text x="482" y="174" font-size="9" fill="#4A5F53">▪ Categorias rápidas (10 serviços)</text>
+    <text x="482" y="187" font-size="9" fill="#4A5F53">▪ Modo Infantil / Modo Escuro</text>
+    <text x="482" y="200" font-size="9" fill="#4A5F53">▪ Fluxo explicativo 01→06</text>
+    <text x="482" y="213" font-size="9" fill="#4A5F53">▪ Banner SAMU 192</text>
+  </g>
+
+  <!-- ② RESULTADOS (centro-meio) -->
+  <g id="results">
+    <rect x="420" y="320" width="290" height="145" fill="white" stroke="#006B35" stroke-width="2.5"/>
+    <rect x="420" y="320" width="290" height="32" fill="#006B35"/>
+    <text x="432" y="341" font-size="13" font-weight="700" fill="white">② Resultados da Busca</text>
+    <text x="702" y="341" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="end" font-family="'Courier New', monospace">LISTA</text>
+    <text x="432" y="369" font-size="11" fill="#26332D" font-weight="700">Encontramos X unidades para você</text>
+    <text x="432" y="384" font-size="9" fill="#4A5F53">▪ Filtros: tipo de unidade + serviço</text>
+    <text x="432" y="397" font-size="9" fill="#4A5F53">▪ Chips de filtros ativos (remoção rápida)</text>
+    <text x="432" y="410" font-size="9" fill="#4A5F53">▪ Cards de unidade com score de relevância</text>
+    <text x="432" y="423" font-size="9" fill="#4A5F53">▪ Distância, endereço, tags de serviço</text>
+    <text x="432" y="436" font-size="9" fill="#4A5F53">▪ Alternância Lista ↔ Mapa</text>
+    <text x="432" y="449" font-size="9" fill="#4A5F53">▪ Busca refinada inline</text>
+  </g>
+
+  <!-- ③ DETALHE (centro-baixo) -->
+  <g id="unit">
+    <rect x="420" y="570" width="290" height="155" fill="white" stroke="#2E7D32" stroke-width="2.5"/>
+    <rect x="420" y="570" width="290" height="32" fill="#2E7D32"/>
+    <text x="432" y="591" font-size="13" font-weight="700" fill="white">③ Detalhe da Unidade</text>
+    <text x="702" y="591" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="end" font-family="'Courier New', monospace">DETALHE</text>
+    <text x="432" y="619" font-size="11" fill="#26332D" font-weight="700">Informações completas da unidade</text>
+    <text x="432" y="634" font-size="9" fill="#4A5F53">▪ Nome, tipo, endereço, bairro</text>
+    <text x="432" y="647" font-size="9" fill="#4A5F53">▪ Telefone e horário de funcionamento</text>
+    <text x="432" y="660" font-size="9" fill="#4A5F53">▪ Distância calculada</text>
+    <text x="432" y="673" font-size="9" fill="#4A5F53">▪ Carteira de serviços (tags clicáveis)</text>
+    <text x="432" y="686" font-size="9" fill="#4A5F53">▪ "Antes de ir" — orientações oficiais</text>
+    <text x="432" y="699" font-size="9" fill="#4A5F53">▪ Mini mapa OpenStreetMap</text>
+    <text x="432" y="712" font-size="9" fill="#4A5F53">▪ Botão "Como chegar" (Google Maps)</text>
+  </g>
+
+  <!-- ④ MAPA (direita-meio) -->
+  <g id="map">
+    <rect x="790" y="320" width="250" height="130" fill="white" stroke="#1565C0" stroke-width="2.5"/>
+    <rect x="790" y="320" width="250" height="32" fill="#1565C0"/>
+    <text x="802" y="341" font-size="13" font-weight="700" fill="white">④ Visualização Mapa</text>
+    <text x="1032" y="341" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="end" font-family="'Courier New', monospace">MAPA</text>
+    <text x="802" y="369" font-size="11" fill="#26332D" font-weight="700">OpenStreetMap — Leaflet</text>
+    <text x="802" y="384" font-size="9" fill="#4A5F53">▪ Marcadores ● verde = USF/UBS/CS</text>
+    <text x="802" y="397" font-size="9" fill="#4A5F53">▪ Marcadores ● vermelho = UPA/Hospital</text>
+    <text x="802" y="410" font-size="9" fill="#4A5F53">▪ ● azul = sua localização</text>
+    <text x="802" y="423" font-size="9" fill="#4A5F53">▪ Popup: serviços + botão "Ver unidade"</text>
+    <text x="802" y="436" font-size="9" fill="#4A5F53">▪ Zoom / pan interativos</text>
+  </g>
+
+  <!-- ⑤ SAMU (esquerda-meio) -->
+  <g id="samu">
+    <rect x="100" y="320" width="240" height="130" fill="white" stroke="#C62828" stroke-width="2.5"/>
+    <rect x="100" y="320" width="240" height="32" fill="#C62828"/>
+    <text x="112" y="341" font-size="13" font-weight="700" fill="white">⑤ SAMU 192</text>
+    <text x="332" y="341" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="end" font-family="'Courier New', monospace">EMERGÊNCIA</text>
+    <text x="112" y="369" font-size="11" fill="#26332D" font-weight="700">Área especial de orientação</text>
+    <text x="112" y="384" font-size="9" fill="#4A5F53">▪ Botão Ligar 192 (link tel:)</text>
+    <text x="112" y="397" font-size="9" fill="#4A5F53">▪ "Quando ligar?" — acordeão</text>
+    <text x="112" y="410" font-size="9" fill="#4A5F53">▪ Situações de emergência (lista)</text>
+    <text x="112" y="423" font-size="9" fill="#4A5F53">▪ Aviso: não substitui consultas</text>
+    <text x="112" y="436" font-size="9" fill="#4A5F53">▪ Sem triagem médica</text>
+  </g>
+
+  <!-- ⑥ MODO INFANTIL (esquerda-topo) -->
+  <g id="childmode">
+    <rect x="100" y="90" width="240" height="115" fill="white" stroke="#F57F17" stroke-width="2.5"/>
+    <rect x="100" y="90" width="240" height="32" fill="#F57F17"/>
+    <text x="112" y="111" font-size="13" font-weight="700" fill="white">⑥ Modo Infantil</text>
+    <text x="332" y="111" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="end" font-family="'Courier New', monospace">FILTRO</text>
+    <text x="112" y="139" font-size="11" fill="#26332D" font-weight="700">Toggle na tela inicial</text>
+    <text x="112" y="154" font-size="9" fill="#4A5F53">▪ Prioriza serviços pediátricos</text>
+    <text x="112" y="167" font-size="9" fill="#4A5F53">▪ Vacinação · Puericultura · Odonto</text>
+    <text x="112" y="180" font-size="9" fill="#4A5F53">▪ Urgência Pediátrica · Acomp. Infantil</text>
+    <text x="112" y="193" font-size="9" fill="#4A5F53">▪ Sem coleta de dados da criança</text>
+  </g>
+
+  <!-- ⑦ MODO ESCURO (esquerda-baixo) -->
+  <g id="darkmode">
+    <rect x="100" y="570" width="240" height="115" fill="white" stroke="#26332D" stroke-width="2.5"/>
+    <rect x="100" y="570" width="240" height="32" fill="#26332D"/>
+    <text x="112" y="591" font-size="13" font-weight="700" fill="white">⑦ Modo Escuro</text>
+    <text x="332" y="591" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="end" font-family="'Courier New', monospace">TEMA</text>
+    <text x="112" y="619" font-size="11" fill="#26332D" font-weight="700">Toggle ☀/🌙 no cabeçalho</text>
+    <text x="112" y="634" font-size="9" fill="#4A5F53">▪ Fundo #121A15 / cards #1C2620</text>
+    <text x="112" y="647" font-size="9" fill="#4A5F53">▪ Verde como cor de destaque</text>
+    <text x="112" y="660" font-size="9" fill="#4A5F53">▪ Contraste AA/AAA mantido</text>
+    <text x="112" y="673" font-size="9" fill="#4A5F53">▪ Preferência salva (localStorage)</text>
+  </g>
+
+  <!-- ⑧ ACESSIBILIDADE (direita-baixo) -->
+  <g id="accessibility">
+    <rect x="790" y="570" width="250" height="130" fill="white" stroke="#4A5F53" stroke-width="2.5"/>
+    <rect x="790" y="570" width="250" height="32" fill="#4A5F53"/>
+    <text x="802" y="591" font-size="13" font-weight="700" fill="white">⑧ Acessibilidade</text>
+    <text x="1032" y="591" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="end" font-family="'Courier New', monospace">PAINEL</text>
+    <text x="802" y="619" font-size="11" fill="#26332D" font-weight="700">Painel flutuante — ícone ♿</text>
+    <text x="802" y="634" font-size="9" fill="#4A5F53">▪ Tamanho de texto: A / A+ / A++</text>
+    <text x="802" y="647" font-size="9" fill="#4A5F53">▪ Alto contraste (toggle)</text>
+    <text x="802" y="660" font-size="9" fill="#4A5F53">▪ Interface simplificada (toggle)</text>
+    <text x="802" y="673" font-size="9" fill="#4A5F53">▪ Reduzir animações (toggle)</text>
+    <text x="802" y="686" font-size="9" fill="#4A5F53">▪ Respeita prefers-reduced-motion</text>
+  </g>
+
+  <!-- ⑨ SOBRE / PRIVACIDADE (direita-topo) -->
+  <g id="about">
+    <rect x="790" y="90" width="250" height="115" fill="white" stroke="#5C6BC0" stroke-width="2.5"/>
+    <rect x="790" y="90" width="250" height="32" fill="#5C6BC0"/>
+    <text x="802" y="111" font-size="13" font-weight="700" fill="white">⑨ Sobre / Privacidade</text>
+    <text x="1032" y="111" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="end" font-family="'Courier New', monospace">INFO</text>
+    <text x="802" y="139" font-size="11" fill="#26332D" font-weight="700">Páginas institucionais</text>
+    <text x="802" y="154" font-size="9" fill="#4A5F53">▪ O que é o VemSUS · Como funciona</text>
+    <text x="802" y="167" font-size="9" fill="#4A5F53">▪ Fontes de dados (Prefeitura Recife)</text>
+    <text x="802" y="180" font-size="9" fill="#4A5F53">▪ Minimização de dados pessoais</text>
+    <text x="802" y="193" font-size="9" fill="#4A5F53">▪ Localização usada apenas na sessão</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       SETAS — FLUXO PRINCIPAL
+  ════════════════════════════════════════════ -->
+
+  <defs>
+    <marker id="m-green-main" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#006B35"/>
+    </marker>
+    <marker id="m-green" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#008C45"/>
+    </marker>
+    <marker id="m-blue" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#1565C0"/>
+    </marker>
+    <marker id="m-red" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#C62828"/>
+    </marker>
+    <marker id="m-orange" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#F57F17"/>
+    </marker>
+    <marker id="m-dark" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#26332D"/>
+    </marker>
+    <marker id="m-gray" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#4A5F53"/>
+    </marker>
+    <marker id="m-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#5C6BC0"/>
+    </marker>
+    <marker id="m-green-back" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#2E7D32"/>
+    </marker>
+  </defs>
+
+  <!-- ① → ② Buscar (seta principal) -->
+  <line x1="600" y1="220" x2="600" y2="318" stroke="#006B35" stroke-width="3" marker-end="url(#m-green-main)"/>
+  <rect x="550" y="261" width="100" height="16" fill="#F2F4F3"/>
+  <text x="600" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#006B35" font-family="'Courier New', monospace">BUSCAR</text>
+
+  <!-- ② → ③ Ver detalhes (seta principal) -->
+  <line x1="565" y1="465" x2="565" y2="568" stroke="#2E7D32" stroke-width="3" marker-end="url(#m-green-back)"/>
+  <rect x="512" y="508" width="106" height="16" fill="#F2F4F3"/>
+  <text x="565" y="520" text-anchor="middle" font-size="10" font-weight="700" fill="#2E7D32" font-family="'Courier New', monospace">VER DETALHES</text>
+
+  <!-- ③ → ② Voltar (tracejado) -->
+  <line x1="635" y1="568" x2="635" y2="467" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-green-back)"/>
+  <rect x="640" y="508" width="52" height="16" fill="#F2F4F3"/>
+  <text x="666" y="520" text-anchor="middle" font-size="10" fill="#2E7D32" font-family="'Courier New', monospace">VOLTAR</text>
+
+  <!-- ② → ④ Aba Mapa -->
+  <line x1="710" y1="385" x2="789" y2="385" stroke="#1565C0" stroke-width="2" marker-end="url(#m-blue)"/>
+  <rect x="720" y="371" width="60" height="16" fill="#F2F4F3"/>
+  <text x="750" y="383" text-anchor="middle" font-size="9" font-weight="700" fill="#1565C0" font-family="'Courier New', monospace">ABA MAPA</text>
+
+  <!-- ④ → ③ Ver unidade (tracejado) -->
+  <path d="M 915 450 L 915 530 L 712 530 L 712 568" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#m-blue)"/>
+  <rect x="780" y="520" width="86" height="16" fill="#F2F4F3"/>
+  <text x="823" y="532" text-anchor="middle" font-size="9" fill="#1565C0" font-family="'Courier New', monospace">VER UNIDADE</text>
+
+  <!-- ① → ⑤ SAMU (header nav) -->
+  <path d="M 470 155 L 340 155" stroke="#C62828" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#m-red)"/>
+  <rect x="353" y="141" width="84" height="16" fill="#F2F4F3"/>
+  <text x="395" y="153" text-anchor="middle" font-size="9" fill="#C62828" font-family="'Courier New', monospace">NAV: SAMU</text>
+
+  <!-- ① → ⑥ Modo Infantil -->
+  <path d="M 470 125 L 342 125" stroke="#F57F17" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#m-orange)"/>
+  <rect x="350" y="111" width="82" height="16" fill="#F2F4F3"/>
+  <text x="391" y="123" text-anchor="middle" font-size="9" fill="#F57F17" font-family="'Courier New', monospace">MODO CRIANÇA</text>
+
+  <!-- ① → ⑦ Modo Escuro -->
+  <path d="M 500 220 L 500 260 L 240 630 L 240 568" stroke="#26332D" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#m-dark)"/>
+  <rect x="250" y="400" width="90" height="16" fill="#F2F4F3"/>
+  <text x="295" y="412" text-anchor="middle" font-size="9" fill="#26332D" font-family="'Courier New', monospace">TOGGLE TEMA</text>
+
+  <!-- ① → ⑧ Acessibilidade -->
+  <path d="M 730" y1="155" x2="730" y2="155"/>
+  <path d="M 730 155 L 958 155 L 958 320" stroke="#4A5F53" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#m-gray)"/>
+  <rect x="815" y="141" width="86" height="16" fill="#F2F4F3"/>
+  <text x="858" y="153" text-anchor="middle" font-size="9" fill="#4A5F53" font-family="'Courier New', monospace">ÍCONE ♿</text>
+
+  <!-- ① → ⑨ Sobre -->
+  <path d="M 730 115 L 789 115" stroke="#5C6BC0" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#m-indigo)"/>
+  <rect x="733" y="101" width="54" height="16" fill="#F2F4F3"/>
+  <text x="760" y="113" text-anchor="middle" font-size="9" fill="#5C6BC0" font-family="'Courier New', monospace">NAV: SOBRE</text>
+
+  <!-- ⑤ → ① Voltar -->
+  <path d="M 220 320 L 220 250 L 470 180" stroke="#C62828" stroke-width="1.2" stroke-dasharray="4,4" fill="none" marker-end="url(#m-red)"/>
+  <rect x="290" y="240" width="44" height="14" fill="#F2F4F3"/>
+  <text x="312" y="251" text-anchor="middle" font-size="8" fill="#C62828" font-family="'Courier New', monospace">VOLTAR</text>
+
+  <!-- ⑧ acessa via header também - seta acessibilidade → ③ -->
+  <path d="M 958 570 L 958 530 L 712 530" stroke="#4A5F53" stroke-width="1" stroke-dasharray="4,4" fill="none"/>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER GLOBAL
+  ════════════════════════════════════════════ -->
+  <!-- Global header bar indicator -->
+  <rect x="100" y="793" width="1000" height="38" fill="white" stroke="#D0D9D3" stroke-width="1" rx="0"/>
+  <rect x="100" y="793" width="1000" height="6" fill="#008C45"/>
+  <text x="600" y="818" text-anchor="middle" font-size="9" fill="#26332D" font-weight="700" letter-spacing="0.5">CABEÇALHO GLOBAL — presente em todas as telas</text>
+  <text x="140" y="818" font-size="8" fill="#4A5F53" font-family="'Courier New', monospace">Logo VemSUS</text>
+  <text x="320" y="818" font-size="8" fill="#4A5F53" font-family="'Courier New', monospace">Início · SAMU 192 · Sobre</text>
+  <text x="870" y="818" font-size="8" fill="#4A5F53" font-family="'Courier New', monospace">Acessibilidade ♿</text>
+  <text x="980" y="818" font-size="8" fill="#4A5F53" font-family="'Courier New', monospace">☀ / 🌙 Tema</text>
+
+  <!-- Setas do header para os globais -->
+  <line x1="220" y1="793" x2="220" y2="449" stroke="#D0D9D3" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="350" y1="793" x2="350" y2="449" stroke="#D0D9D3" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="910" y1="793" x2="910" y2="700" stroke="#D0D9D3" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="1020" y1="793" x2="1020" y2="700" stroke="#D0D9D3" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- ═══════════════════════════════════════════
+       LEGENDA
+  ════════════════════════════════════════════ -->
+  <rect x="100" y="755" width="1000" height="32" fill="white" stroke="#D0D9D3" stroke-width="0.5" rx="0"/>
+  <text x="120" y="775" font-size="9" fill="#26332D" font-weight="700" font-family="'Courier New', monospace">LEGENDA:</text>
+
+  <!-- Seta sólida -->
+  <line x1="196" y1="771" x2="240" y2="771" stroke="#006B35" stroke-width="2.5" marker-end="url(#m-green-main)"/>
+  <text x="248" y="775" font-size="9" fill="#26332D">Fluxo principal</text>
+
+  <!-- Seta tracejada -->
+  <line x1="334" y1="771" x2="378" y2="771" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#m-dark)"/>
+  <text x="386" y="775" font-size="9" fill="#26332D">Ação / nav. secundária</text>
+
+  <!-- Cor verde -->
+  <rect x="500" y="763" width="14" height="14" fill="#008C45"/>
+  <text x="520" y="775" font-size="9" fill="#26332D">Fluxo de busca</text>
+
+  <!-- Cor vermelha -->
+  <rect x="600" y="763" width="14" height="14" fill="#C62828"/>
+  <text x="620" y="775" font-size="9" fill="#26332D">Emergência (SAMU)</text>
+
+  <!-- Cor azul -->
+  <rect x="720" y="763" width="14" height="14" fill="#1565C0"/>
+  <text x="740" y="775" font-size="9" fill="#26332D">Visualização Mapa</text>
+
+  <!-- Cor laranja -->
+  <rect x="840" y="763" width="14" height="14" fill="#F57F17"/>
+  <text x="860" y="775" font-size="9" fill="#26332D">Modo Infantil</text>
+
+  <!-- Cor escura -->
+  <rect x="940" y="763" width="14" height="14" fill="#26332D"/>
+  <text x="960" y="775" font-size="9" fill="#26332D">Modo Escuro</text>
+
+  <!-- ═══════════════════════════════════════════
+       RODAPÉ
+  ════════════════════════════════════════════ -->
+  <text x="600" y="848" text-anchor="middle" font-size="9" fill="#888" font-family="'Courier New', monospace">
+    VemSUS — Localizador Inteligente de Serviços do SUS · Recife, PE · Dados: Prefeitura do Recife — dados.recife.pe.gov.br
+  </text>
+  <text x="600" y="862" text-anchor="middle" font-size="8.5" fill="#aaa" font-family="'Courier New', monospace">
+    Aplicativo sem cadastro · sem login · sem coleta de dados pessoais · acessível (WCAG AA) · responsivo (mobile, tablet, desktop)
+  </text>
+
+</svg>

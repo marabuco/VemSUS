@@ -134,6 +134,7 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         "unmapped_type_values": Counter(),
         "coords_fixed": 0,
         "coords_invalid": 0,
+        "units_only_in_extra": 0,
     }
 
     for raw in records:
@@ -161,7 +162,11 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         schedule = " · ".join(_unique([clean(r.get("horario")) for r in rows]))
         how_to = " ".join(_unique([clean(r.get("como_usar")) for r in rows]))
 
-        service_texts = [clean(r.get("tipo_servico")) for r in rows] + [clean(r.get("especialidade")) for r in rows]
+        service_texts = (
+            [clean(r.get("tipo_servico")) for r in rows]
+            + [clean(r.get("especialidade")) for r in rows]
+            + [clean(r.get("servico")) for r in rows]  # coluna prevista no dicionário antigo do dataset
+        )
         services = detect_services(unit_type, service_texts)
 
         coords = None
@@ -174,6 +179,8 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
                 break
         if not coords:
             diag["coords_invalid"] += 1
+        if all(r.get("__extra") for r in rows):
+            diag["units_only_in_extra"] += 1
 
         units.append(
             {
@@ -194,5 +201,6 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         )
 
     diag["unmapped_type_values"] = dict(diag["unmapped_type_values"].most_common(30))
+    diag["units_by_type"] = dict(Counter(u["type"] for u in units).most_common())
     diag["units"] = len(units)
     return units, diag

@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" font-family="monospace" font-size="11">
+  <rect width="1100" height="820" fill="#F2F4F3"/>
+
+  <!-- Title -->
+  <text x="550" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#26332D" font-family="sans-serif">VemSUS — Wireframe de Navegação</text>
+  <text x="550" y="54" text-anchor="middle" font-size="11" fill="#4A5F53" font-family="monospace">Fluxo de telas e transições do aplicativo</text>
+  <line x1="40" y1="64" x2="1060" y2="64" stroke="#D0D9D3" stroke-width="1"/>
+
+  <!-- ═══════ TELA 1: HOME ═══════ -->
+  <g transform="translate(40, 80)">
+    <rect width="200" height="260" rx="0" fill="white" stroke="#008C45" stroke-width="2"/>
+    <!-- Header -->
+    <rect width="200" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <rect x="150" y="8" width="18" height="12" rx="0" fill="rgba(255,255,255,0.3)"/>
+    <!-- SAMU banner -->
+    <rect width="200" height="16" y="28" fill="#C62828"/>
+    <text x="100" y="39" text-anchor="middle" fill="white" font-size="8" font-weight="bold">🚑 EMERGÊNCIA? LIGUE 192</text>
+    <!-- Hero section -->
+    <rect x="10" y="52" width="180" height="8" rx="0" fill="#E8EDE9"/>
+    <rect x="10" y="64" width="130" height="6" rx="0" fill="#E8EDE9"/>
+    <!-- Child toggle -->
+    <rect x="10" y="76" width="80" height="12" rx="0" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="50" y="85" text-anchor="middle" fill="#4A5F53" font-size="7">Busca para criança?</text>
+    <!-- Search box -->
+    <rect x="10" y="94" width="145" height="18" rx="0" fill="white" stroke="#008C45" stroke-width="2"/>
+    <text x="20" y="106" fill="#B0B8B4" font-size="8">🔍 O que você precisa?</text>
+    <rect x="155" y="94" width="35" height="18" rx="0" fill="#008C45"/>
+    <text x="172" y="106" text-anchor="middle" fill="white" font-size="8" font-weight="bold">Buscar</text>
+    <!-- Location button -->
+    <rect x="10" y="118" width="100" height="12" rx="0" fill="white" stroke="#008C45" stroke-width="1"/>
+    <text x="60" y="127" text-anchor="middle" fill="#008C45" font-size="7">📍 Usar minha localização</text>
+    <!-- Quick categories -->
+    <text x="10" y="142" fill="#4A5F53" font-size="7" font-weight="bold">CATEGORIAS RÁPIDAS</text>
+    <rect x="10" y="148" width="44" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="32" y="157" text-anchor="middle" fill="#26332D" font-size="7">💉 Vacinação</text>
+    <rect x="58" y="148" width="40" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="78" y="157" text-anchor="middle" fill="#26332D" font-size="7">🚑 Urgência</text>
+    <rect x="102" y="148" width="50" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="127" y="157" text-anchor="middle" fill="#26332D" font-size="7">🧠 S. Mental</text>
+    <rect x="10" y="164" width="44" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="32" y="173" text-anchor="middle" fill="#26332D" font-size="7">🦷 S. Bucal</text>
+    <rect x="58" y="164" width="44" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="80" y="173" text-anchor="middle" fill="#26332D" font-size="7">👶 Criança</text>
+    <rect x="106" y="164" width="46" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="129" y="173" text-anchor="middle" fill="#26332D" font-size="7">🤰 S. Mulher</text>
+    <!-- How it works -->
+    <line x1="10" y1="184" x2="190" y2="184" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="10" y="196" fill="#4A5F53" font-size="7" font-weight="bold">COMO FUNCIONA</text>
+    <rect x="10" y="200" width="26" height="30" fill="#DDF4E7" stroke="#008C45" stroke-width="1"/>
+    <text x="23" y="212" text-anchor="middle" fill="#008C45" font-size="9" font-weight="bold">01</text>
+    <text x="23" y="222" text-anchor="middle" fill="#006B35" font-size="6">Busca</text>
+    <rect x="40" y="200" width="26" height="30" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="53" y="212" text-anchor="middle" fill="#26332D" font-size="9" font-weight="bold">02</text>
+    <text x="53" y="222" text-anchor="middle" fill="#4A5F53" font-size="6">Local</text>
+    <rect x="70" y="200" width="26" height="30" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="83" y="212" text-anchor="middle" fill="#26332D" font-size="9" font-weight="bold">03</text>
+    <text x="83" y="222" text-anchor="middle" fill="#4A5F53" font-size="6">Result.</text>
+    <rect x="100" y="200" width="26" height="30" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="113" y="212" text-anchor="middle" fill="#26332D" font-size="9" font-weight="bold">04</text>
+    <text x="113" y="222" text-anchor="middle" fill="#4A5F53" font-size="6">Mapa</text>
+    <rect x="130" y="200" width="26" height="30" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="143" y="212" text-anchor="middle" fill="#26332D" font-size="9" font-weight="bold">05</text>
+    <text x="143" y="222" text-anchor="middle" fill="#4A5F53" font-size="6">Serviços</text>
+    <rect x="160" y="200" width="26" height="30" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="173" y="212" text-anchor="middle" fill="#26332D" font-size="9" font-weight="bold">06</text>
+    <text x="173" y="222" text-anchor="middle" fill="#4A5F53" font-size="6">Chegar</text>
+    <!-- Footer -->
+    <rect y="240" width="200" height="20" fill="#F2F4F3" stroke-top="#D0D9D3"/>
+    <text x="100" y="253" text-anchor="middle" fill="#4A5F53" font-size="7">Dados oficiais · Prefeitura do Recife</text>
+    <!-- Label -->
+    <text x="100" y="278" text-anchor="middle" font-weight="bold" font-size="12" fill="#008C45">① TELA INICIAL</text>
+  </g>
+
+  <!-- ═══════ ARROW 1→2 ═══════ -->
+  <g>
+    <line x1="242" y1="200" x2="288" y2="200" stroke="#008C45" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="265" y="193" text-anchor="middle" fill="#008C45" font-size="8" font-weight="bold">Buscar</text>
+  </g>
+
+  <!-- ═══════ TELA 2: RESULTADOS ═══════ -->
+  <g transform="translate(290, 80)">
+    <rect width="220" height="260" fill="white" stroke="#008C45" stroke-width="2"/>
+    <!-- Header -->
+    <rect width="220" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <!-- Search bar compact -->
+    <rect x="10" y="34" width="160" height="14" fill="white" stroke="#008C45" stroke-width="1.5"/>
+    <text x="90" y="44" text-anchor="middle" fill="#B0B8B4" font-size="7">🔍 vacinação...</text>
+    <rect x="174" y="34" width="36" height="14" fill="#008C45"/>
+    <text x="192" y="44" text-anchor="middle" fill="white" font-size="7" font-weight="bold">Buscar</text>
+    <!-- Layout: sidebar + results -->
+    <!-- Sidebar filters -->
+    <rect x="10" y="54" width="64" height="180" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="42" y="66" text-anchor="middle" fill="#26332D" font-size="7" font-weight="bold">FILTROS</text>
+    <text x="42" y="78" text-anchor="middle" fill="#4A5F53" font-size="6">Tipo de unidade</text>
+    <rect x="14" y="82" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <rect x="14" y="90" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <rect x="14" y="98" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <text x="42" y="116" text-anchor="middle" fill="#4A5F53" font-size="6">Serviço</text>
+    <rect x="14" y="119" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <rect x="14" y="127" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <rect x="14" y="135" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <rect x="14" y="143" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <rect x="14" y="151" width="56" height="6" fill="white" stroke="#D0D9D3" stroke-width="0.5"/>
+    <!-- Results header -->
+    <text x="80" y="64" fill="#26332D" font-size="8" font-weight="bold">Encontramos 8 unidades</text>
+    <rect x="152" y="54" width="28" height="12" fill="#008C45"/>
+    <text x="166" y="63" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold">Lista</text>
+    <rect x="182" y="54" width="28" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="196" y="63" text-anchor="middle" fill="#4A5F53" font-size="6.5">Mapa</text>
+    <!-- Unit cards -->
+    <rect x="80" y="72" width="130" height="48" fill="white" stroke="#D0D9D3" stroke-width="1" stroke-dasharray="0" style="border-left: 3px solid #008C45"/>
+    <rect x="80" y="72" width="4" height="48" fill="#008C45"/>
+    <text x="90" y="83" fill="#008C45" font-size="7" font-weight="bold">USF</text>
+    <text x="113" y="83" fill="#26332D" font-size="7.5" font-weight="bold"> 1,8 km</text>
+    <text x="86" y="94" fill="#26332D" font-size="8" font-weight="bold">USF Alto do Céu</text>
+    <rect x="86" y="99" width="34" height="7" fill="#DDF4E7"/>
+    <text x="103" y="106" text-anchor="middle" fill="#006B35" font-size="5.5" font-weight="bold">VACINAÇÃO</text>
+    <rect x="124" y="99" width="38" height="7" fill="#DDF4E7"/>
+    <text x="143" y="106" text-anchor="middle" fill="#006B35" font-size="5.5" font-weight="bold">ATENÇÃO BÁS.</text>
+    <rect x="86" y="110" width="48" height="7" fill="#008C45"/>
+    <text x="110" y="116.5" text-anchor="middle" fill="white" font-size="6" font-weight="bold">Ver detalhes</text>
+    <rect x="138" y="110" width="40" height="7" fill="white" stroke="#008C45" stroke-width="1"/>
+    <text x="158" y="116.5" text-anchor="middle" fill="#008C45" font-size="6">Como chegar</text>
+
+    <rect x="80" y="124" width="130" height="40" fill="white" stroke="#D0D9D3" stroke-width="1"/>
+    <rect x="80" y="124" width="4" height="40" fill="#1565C0"/>
+    <text x="90" y="135" fill="#1565C0" font-size="7" font-weight="bold">UBS</text>
+    <text x="86" y="146" fill="#26332D" font-size="8" font-weight="bold">UBS Várzea</text>
+    <rect x="86" y="151" width="30" height="7" fill="#E3F2FD"/>
+    <text x="101" y="157.5" text-anchor="middle" fill="#1565C0" font-size="5.5" font-weight="bold">FARMÁCIA</text>
+    <rect x="120" y="151" width="26" height="7" fill="#DDF4E7"/>
+    <text x="133" y="157.5" text-anchor="middle" fill="#006B35" font-size="5.5" font-weight="bold">EXAMES</text>
+
+    <rect x="80" y="168" width="130" height="40" fill="white" stroke="#D0D9D3" stroke-width="1"/>
+    <rect x="80" y="168" width="4" height="40" fill="#C62828"/>
+    <text x="90" y="179" fill="#C62828" font-size="7" font-weight="bold">UPA</text>
+    <text x="86" y="190" fill="#26332D" font-size="8" font-weight="bold">UPA Imbiribeira</text>
+    <rect x="86" y="195" width="32" height="7" fill="#FFF3F3"/>
+    <text x="102" y="201.5" text-anchor="middle" fill="#C62828" font-size="5.5" font-weight="bold">URGÊNCIA</text>
+    <!-- footer -->
+    <rect y="240" width="220" height="20" fill="#F2F4F3"/>
+    <text x="110" y="253" text-anchor="middle" fill="#4A5F53" font-size="7">Dados oficiais · Prefeitura do Recife</text>
+    <!-- Label -->
+    <text x="110" y="278" text-anchor="middle" font-weight="bold" font-size="12" fill="#008C45">② RESULTADOS</text>
+  </g>
+
+  <!-- ═══════ ARROW 2→3 ═══════ -->
+  <g>
+    <line x1="512" y1="200" x2="558" y2="200" stroke="#008C45" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="535" y="193" text-anchor="middle" fill="#008C45" font-size="8" font-weight="bold">Ver detalhes</text>
+  </g>
+
+  <!-- ═══════ TELA 3: DETALHE DA UNIDADE ═══════ -->
+  <g transform="translate(560, 80)">
+    <rect width="210" height="260" fill="white" stroke="#008C45" stroke-width="2"/>
+    <rect width="210" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <!-- Back button -->
+    <text x="10" y="44" fill="#008C45" font-size="8" font-weight="bold">← Voltar aos resultados</text>
+    <!-- Unit header card -->
+    <rect x="8" y="50" width="194" height="72" fill="white" stroke="#D0D9D3" stroke-width="1" />
+    <rect x="8" y="50" width="194" height="4" fill="#008C45"/>
+    <text x="15" y="67" fill="#008C45" font-size="7" font-weight="bold">USF</text>
+    <text x="15" y="78" fill="#26332D" font-size="9.5" font-weight="bold">USF Alto do Céu</text>
+    <text x="15" y="88" fill="#4A5F53" font-size="7">Unidade de Saúde da Família</text>
+    <text x="185" y="67" text-anchor="end" fill="#008C45" font-size="14" font-weight="bold">1,8 km</text>
+    <!-- Address / phone / hours -->
+    <text x="15" y="102" fill="#4A5F53" font-size="6.5">📍 Rua Manoel de Almeida, 158 — Alto do Céu</text>
+    <text x="15" y="112" fill="#4A5F53" font-size="6.5">📞 (81) 3355-0001</text>
+    <text x="15" y="122" fill="#4A5F53" font-size="6.5">🕐 Seg a Sex: 07h às 17h</text>
+    <!-- Action buttons -->
+    <rect x="8" y="126" width="94" height="14" fill="#008C45"/>
+    <text x="55" y="135.5" text-anchor="middle" fill="white" font-size="7" font-weight="bold">↗ Como chegar</text>
+    <rect x="106" y="126" width="96" height="14" fill="white" stroke="#008C45" stroke-width="1.5"/>
+    <text x="154" y="135.5" text-anchor="middle" fill="#008C45" font-size="7">Ver no mapa</text>
+    <!-- Mini map -->
+    <rect x="8" y="146" width="194" height="50" fill="#E8EDE9" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="105" y="175" text-anchor="middle" fill="#4A5F53" font-size="8">[Mapa OpenStreetMap]</text>
+    <circle cx="105" cy="165" r="5" fill="#008C45" stroke="white" stroke-width="1.5"/>
+    <!-- Services -->
+    <text x="10" y="210" fill="#26332D" font-size="7" font-weight="bold">CARTEIRA DE SERVIÇOS</text>
+    <rect x="8" y="214" width="38" height="8" fill="#DDF4E7"/>
+    <text x="27" y="220.5" text-anchor="middle" fill="#006B35" font-size="5" font-weight="bold">VACINAÇÃO</text>
+    <rect x="50" y="214" width="38" height="8" fill="#DDF4E7"/>
+    <text x="69" y="220.5" text-anchor="middle" fill="#006B35" font-size="5" font-weight="bold">ATEN. BÁSICA</text>
+    <rect x="92" y="214" width="36" height="8" fill="#DDF4E7"/>
+    <text x="110" y="220.5" text-anchor="middle" fill="#006B35" font-size="5" font-weight="bold">S. CRIANÇA</text>
+    <rect x="132" y="214" width="36" height="8" fill="#DDF4E7"/>
+    <text x="150" y="220.5" text-anchor="middle" fill="#006B35" font-size="5" font-weight="bold">PRÉ-NATAL</text>
+    <!-- Before you go -->
+    <rect x="8" y="228" width="194" height="22" fill="#DDF4E7"/>
+    <text x="15" y="238" fill="#006B35" font-size="7" font-weight="bold">Antes de ir</text>
+    <text x="15" y="247" fill="#006B35" font-size="6">Não é necessário agendamento. Leve RG, CPF e cartão SUS.</text>
+    <!-- footer -->
+    <rect y="252" width="210" height="8" fill="#F2F4F3"/>
+    <text x="105" y="258" text-anchor="middle" fill="#4A5F53" font-size="5.5">⚠ Dados demonstrativos</text>
+    <text x="105" y="278" text-anchor="middle" font-weight="bold" font-size="12" fill="#008C45">③ DETALHE DA UNIDADE</text>
+  </g>
+
+  <!-- ═══════ TELA 4: MAPA (alternate from results) ═══════ -->
+  <g transform="translate(800, 80)">
+    <rect width="200" height="260" fill="white" stroke="#1565C0" stroke-width="2"/>
+    <rect width="200" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <!-- View toggle highlight Mapa -->
+    <rect x="10" y="32" width="42" height="14" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="31" y="41.5" text-anchor="middle" fill="#4A5F53" font-size="6.5">Lista</text>
+    <rect x="54" y="32" width="42" height="14" fill="#008C45"/>
+    <text x="75" y="41.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold">Mapa</text>
+    <!-- Map area -->
+    <rect x="8" y="50" width="184" height="145" fill="#E8EDE9" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="100" y="105" text-anchor="middle" fill="#4A5F53" font-size="9">[OpenStreetMap]</text>
+    <!-- Markers -->
+    <circle cx="60" cy="80" r="6" fill="#008C45" stroke="white" stroke-width="1.5"/>
+    <circle cx="120" cy="95" r="6" fill="#008C45" stroke="white" stroke-width="1.5"/>
+    <circle cx="150" cy="70" r="6" fill="#C62828" stroke="white" stroke-width="1.5"/>
+    <circle cx="85" cy="120" r="6" fill="#008C45" stroke="white" stroke-width="1.5"/>
+    <circle cx="100" cy="110" r="4" fill="#1565C0" stroke="white" stroke-width="1.5"/>
+    <text x="105" y="114" fill="#1565C0" font-size="5.5">Você</text>
+    <!-- Popup example -->
+    <rect x="90" y="55" width="90" height="38" fill="white" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="96" y="64.5" fill="#26332D" font-size="7" font-weight="bold">UPA Imbiribeira</text>
+    <text x="96" y="73" fill="#4A5F53" font-size="6">UPA · Imbiribeira</text>
+    <rect x="96" y="76" width="30" height="6" fill="#FFF3F3"/>
+    <text x="111" y="80.5" text-anchor="middle" fill="#C62828" font-size="4.5" font-weight="bold">URGÊNCIA</text>
+    <rect x="96" y="85" width="78" height="6" fill="#008C45"/>
+    <text x="135" y="89.5" text-anchor="middle" fill="white" font-size="5.5" font-weight="bold">Ver unidade</text>
+
+    <!-- Legend -->
+    <circle cx="16" cy="205" r="5" fill="#008C45" stroke="white" stroke-width="1"/>
+    <text x="25" y="208" fill="#26332D" font-size="6.5">USF / UBS / CS</text>
+    <circle cx="86" cy="205" r="5" fill="#C62828" stroke="white" stroke-width="1"/>
+    <text x="95" y="208" fill="#26332D" font-size="6.5">UPA / Hospital</text>
+    <circle cx="16" cy="218" r="4" fill="#1565C0" stroke="white" stroke-width="1"/>
+    <text x="25" y="221" fill="#26332D" font-size="6.5">Sua localização</text>
+
+    <!-- footer -->
+    <rect y="240" width="200" height="20" fill="#F2F4F3"/>
+    <text x="100" y="253" text-anchor="middle" fill="#4A5F53" font-size="7">Dados oficiais · Prefeitura do Recife</text>
+    <text x="100" y="278" text-anchor="middle" font-weight="bold" font-size="12" fill="#1565C0">④ VISUALIZAÇÃO MAPA</text>
+  </g>
+
+  <!-- Arrow 2→4 (mapa) -->
+  <line x1="622" y1="148" x2="798" y2="148" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <text x="710" y="142" text-anchor="middle" fill="#1565C0" font-size="8">Ver mapa</text>
+
+  <!-- ═══════ TELA 5: SAMU ═══════ -->
+  <g transform="translate(40, 420)">
+    <rect width="200" height="210" fill="white" stroke="#C62828" stroke-width="2"/>
+    <rect width="200" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <rect x="8" y="34" width="184" height="54" fill="#FFF3F3" stroke="#C62828" stroke-width="1.5"/>
+    <text x="18" y="50" fill="#C62828" font-size="16">🚑</text>
+    <text x="44" y="50" fill="#C62828" font-weight="bold" font-size="14">SAMU — 192</text>
+    <text x="100" y="64" text-anchor="middle" fill="#7B1919" font-size="7">Serviço de Atendimento Móvel</text>
+    <text x="100" y="74" text-anchor="middle" fill="#7B1919" font-size="7">de Urgência e Emergência</text>
+    <rect x="8" y="92" width="90" height="14" fill="#C62828"/>
+    <text x="53" y="102" text-anchor="middle" fill="white" font-size="9" font-weight="bold">📞 Ligar 192</text>
+    <!-- Accordion -->
+    <rect x="8" y="112" width="184" height="20" fill="white" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="16" y="124.5" fill="#26332D" font-size="8" font-weight="bold">Quando ligar para o SAMU?</text>
+    <text x="185" y="124.5" text-anchor="end" fill="#4A5F53" font-size="10">▾</text>
+    <!-- Warning box -->
+    <rect x="8" y="138" width="184" height="36" fill="#DDF4E7" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="14" y="149" fill="#006B35" font-size="6.5" font-weight="bold">⚠ Aviso importante</text>
+    <text x="14" y="159" fill="#006B35" font-size="6">O SAMU não substitui consultas de rotina.</text>
+    <text x="14" y="167" fill="#006B35" font-size="6">Em situação não emergencial, procure uma</text>
+    <text x="14" y="175" fill="#006B35" font-size="6">unidade de saúde adequada.</text>
+    <!-- footer -->
+    <rect y="192" width="200" height="18" fill="#F2F4F3"/>
+    <text x="100" y="203" text-anchor="middle" fill="#4A5F53" font-size="6.5">VemSUS não realiza triagem médica.</text>
+    <text x="100" y="225" text-anchor="middle" font-weight="bold" font-size="12" fill="#C62828">⑤ TELA SAMU 192</text>
+  </g>
+
+  <!-- ═══════ TELA 6: ACESSIBILIDADE ═══════ -->
+  <g transform="translate(280, 420)">
+    <rect width="180" height="210" fill="white" stroke="#008C45" stroke-width="2"/>
+    <rect width="180" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <!-- Panel floating -->
+    <rect x="8" y="32" width="164" height="160" fill="white" stroke="#008C45" stroke-width="1.5"/>
+    <text x="90" y="46" text-anchor="middle" fill="#26332D" font-size="8" font-weight="bold">ACESSIBILIDADE</text>
+    <line x1="8" y1="50" x2="172" y2="50" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="16" y="63" fill="#4A5F53" font-size="7" font-weight="bold">TAMANHO DO TEXTO</text>
+    <rect x="16" y="67" width="36" height="14" fill="#008C45"/>
+    <text x="34" y="77" text-anchor="middle" fill="white" font-size="9" font-weight="bold">A</text>
+    <rect x="54" y="67" width="36" height="14" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="72" y="77" text-anchor="middle" fill="#26332D" font-size="11" font-weight="bold">A</text>
+    <rect x="92" y="67" width="36" height="14" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="110" y="77" text-anchor="middle" fill="#26332D" font-size="13" font-weight="bold">A</text>
+    <!-- Toggles -->
+    <text x="16" y="97" fill="#26332D" font-size="8">Alto contraste</text>
+    <rect x="132" y="89" width="32" height="14" rx="7" fill="#D0D9D3"/>
+    <circle cx="139" cy="96" r="5" fill="white"/>
+    <text x="16" y="116" fill="#26332D" font-size="8">Interface simplificada</text>
+    <rect x="132" y="108" width="32" height="14" rx="7" fill="#008C45"/>
+    <circle cx="158" cy="115" r="5" fill="white"/>
+    <text x="16" y="135" fill="#26332D" font-size="8">Reduzir animações</text>
+    <rect x="132" y="127" width="32" height="14" rx="7" fill="#D0D9D3"/>
+    <circle cx="139" cy="134" r="5" fill="white"/>
+    <!-- Dark mode note -->
+    <rect x="8" y="196" width="164" height="14" fill="#26332D"/>
+    <text x="90" y="205.5" text-anchor="middle" fill="white" font-size="7" font-weight="bold">🌙 Modo escuro disponível no cabeçalho</text>
+    <text x="90" y="225" text-anchor="middle" font-weight="bold" font-size="12" fill="#008C45">⑥ ACESSIBILIDADE</text>
+  </g>
+
+  <!-- ═══════ TELA 7: MODO ESCURO ═══════ -->
+  <g transform="translate(500, 420)">
+    <rect width="200" height="210" fill="#121A15" stroke="#00A854" stroke-width="2"/>
+    <rect width="200" height="28" fill="#1C2620"/>
+    <text x="10" y="18" fill="#E8EDE9" font-weight="bold" font-size="11">VemSUS</text>
+    <rect x="170" y="8" width="18" height="12" rx="0" fill="#26332D"/>
+    <text x="179" y="17" text-anchor="middle" fill="#E8EDE9" font-size="8">☀</text>
+    <!-- Search area dark -->
+    <rect x="10" y="36" width="180" height="70" fill="#1C2620"/>
+    <text x="100" y="56" text-anchor="middle" fill="#E8EDE9" font-size="10" font-weight="bold">Onde devo buscar</text>
+    <text x="100" y="68" text-anchor="middle" fill="#E8EDE9" font-size="10" font-weight="bold">atendimento?</text>
+    <rect x="10" y="74" width="140" height="16" fill="#26332D" stroke="#00A854" stroke-width="1.5"/>
+    <text x="80" y="84.5" text-anchor="middle" fill="#7A9E8A" font-size="7">🔍 O que você precisa?</text>
+    <rect x="152" y="74" width="38" height="16" fill="#00A854"/>
+    <text x="171" y="84.5" text-anchor="middle" fill="white" font-size="7" font-weight="bold">Buscar</text>
+    <!-- Quick tags dark -->
+    <rect x="10" y="96" width="44" height="10" fill="#1C2620" stroke="#2E3F35" stroke-width="1"/>
+    <text x="32" y="103.5" text-anchor="middle" fill="#C8D8CE" font-size="6">💉 Vacinação</text>
+    <rect x="58" y="96" width="38" height="10" fill="#1C2620" stroke="#2E3F35" stroke-width="1"/>
+    <text x="77" y="103.5" text-anchor="middle" fill="#C8D8CE" font-size="6">🚑 Urgência</text>
+    <rect x="100" y="96" width="46" height="10" fill="#1C2620" stroke="#2E3F35" stroke-width="1"/>
+    <text x="123" y="103.5" text-anchor="middle" fill="#C8D8CE" font-size="6">🧠 S. Mental</text>
+    <!-- Card dark -->
+    <rect x="10" y="116" width="180" height="46" fill="#1C2620" stroke="#2E3F35" stroke-width="1"/>
+    <rect x="10" y="116" width="4" height="46" fill="#00A854"/>
+    <text x="20" y="128" fill="#00A854" font-size="7" font-weight="bold">USF</text>
+    <text x="16" y="140" fill="#E8EDE9" font-size="8" font-weight="bold">USF Alto do Céu</text>
+    <rect x="16" y="145" width="34" height="7" fill="#003820"/>
+    <text x="33" y="151" text-anchor="middle" fill="#4DCB86" font-size="5.5" font-weight="bold">VACINAÇÃO</text>
+    <rect x="54" y="145" width="38" height="7" fill="#003820"/>
+    <text x="73" y="151" text-anchor="middle" fill="#4DCB86" font-size="5.5" font-weight="bold">ATEN. BÁSICA</text>
+    <rect x="16" y="156" width="78" height="4" fill="#00A854"/>
+    <!-- footer dark -->
+    <rect y="192" width="200" height="18" fill="#1C2620"/>
+    <text x="100" y="203" text-anchor="middle" fill="#7A9E8A" font-size="7">Dados oficiais · Prefeitura do Recife</text>
+    <text x="100" y="225" text-anchor="middle" font-weight="bold" font-size="12" fill="#00A854">⑦ MODO ESCURO</text>
+  </g>
+
+  <!-- ═══════ TELA 8: MODO INFANTIL ═══════ -->
+  <g transform="translate(740, 420)">
+    <rect width="200" height="210" fill="white" stroke="#F57F17" stroke-width="2"/>
+    <rect width="200" height="28" fill="#008C45"/>
+    <text x="10" y="18" fill="white" font-weight="bold" font-size="11">VemSUS</text>
+    <!-- Child mode banner -->
+    <rect y="28" width="200" height="16" fill="#DDF4E7"/>
+    <text x="100" y="39" text-anchor="middle" fill="#006B35" font-size="7" font-weight="bold">👶 BUSCA PARA CRIANÇAS ATIVADA</text>
+    <!-- Hero -->
+    <text x="100" y="62" text-anchor="middle" fill="#26332D" font-size="10" font-weight="bold">Onde devo buscar</text>
+    <text x="100" y="74" text-anchor="middle" fill="#26332D" font-size="10" font-weight="bold">atendimento?</text>
+    <!-- Search -->
+    <rect x="10" y="82" width="145" height="16" fill="white" stroke="#008C45" stroke-width="2"/>
+    <text x="82" y="92.5" text-anchor="middle" fill="#B0B8B4" font-size="7">🔍 O que a criança precisa?</text>
+    <rect x="157" y="82" width="33" height="16" fill="#008C45"/>
+    <text x="173" y="92.5" text-anchor="middle" fill="white" font-size="7" font-weight="bold">Buscar</text>
+    <!-- Child categories -->
+    <text x="10" y="108" fill="#4A5F53" font-size="7" font-weight="bold">SERVIÇOS INFANTIS</text>
+    <rect x="10" y="112" width="50" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="35" y="121" text-anchor="middle" fill="#26332D" font-size="6.5">💉 Vacinação</text>
+    <rect x="64" y="112" width="56" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="92" y="121" text-anchor="middle" fill="#26332D" font-size="6.5">🏥 Puericultura</text>
+    <rect x="124" y="112" width="68" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="158" y="121" text-anchor="middle" fill="#26332D" font-size="6.5">🚑 Urg. Pediátrica</text>
+    <rect x="10" y="128" width="62" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="41" y="137" text-anchor="middle" fill="#26332D" font-size="6.5">🦷 Odonto Infantil</text>
+    <rect x="76" y="128" width="68" height="12" fill="#F2F4F3" stroke="#D0D9D3" stroke-width="1"/>
+    <text x="110" y="137" text-anchor="middle" fill="#26332D" font-size="6.5">👶 Acomp. Infantil</text>
+    <!-- Notice -->
+    <rect x="10" y="150" width="180" height="26" fill="#DDF4E7"/>
+    <text x="100" y="161" text-anchor="middle" fill="#006B35" font-size="6.5" font-weight="bold">Privacidade garantida</text>
+    <text x="100" y="171" text-anchor="middle" fill="#006B35" font-size="6">Não coletamos dados da criança.</text>
+    <!-- footer -->
+    <rect y="192" width="200" height="18" fill="#F2F4F3"/>
+    <text x="100" y="203" text-anchor="middle" fill="#4A5F53" font-size="7">Dados oficiais · Prefeitura do Recife</text>
+    <text x="100" y="225" text-anchor="middle" font-weight="bold" font-size="12" fill="#F57F17">⑧ MODO INFANTIL</text>
+  </g>
+
+  <!-- Navigation flow arrows (bottom group) -->
+  <!-- SAMU from nav -->
+  <line x1="180" y1="358" x2="140" y2="420" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="128" y="395" fill="#C62828" font-size="7.5" text-anchor="middle">Nav: SAMU</text>
+
+  <!-- Accessibility from header -->
+  <line x1="180" y1="340" x2="370" y2="420" stroke="#008C45" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="295" y="385" fill="#008C45" font-size="7.5" text-anchor="middle">Ícone acess.</text>
+
+  <!-- Dark mode toggle -->
+  <line x1="400" y1="340" x2="600" y2="420" stroke="#26332D" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-dark)"/>
+  <text x="520" y="385" fill="#26332D" font-size="7.5" text-anchor="middle">Toggle tema</text>
+
+  <!-- Child mode toggle -->
+  <line x1="200" y1="358" x2="840" y2="420" stroke="#F57F17" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-orange)"/>
+  <text x="565" y="413" fill="#F57F17" font-size="7.5" text-anchor="middle">Modo Criança</text>
+
+  <!-- LEGEND -->
+  <g transform="translate(40, 670)">
+    <text x="0" y="14" font-size="12" font-weight="bold" fill="#26332D" font-family="sans-serif">Legenda</text>
+    <line x1="0" y1="22" x2="80" y2="22" stroke="#008C45" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="88" y="26" fill="#26332D" font-size="10">Navegação principal</text>
+    <line x1="200" y1="22" x2="280" y2="22" stroke="#008C45" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+    <text x="288" y="26" fill="#26332D" font-size="10">Navegação secundária / ação</text>
+    <circle cx="480" cy="20" r="5" fill="#008C45" stroke="white" stroke-width="1.5"/>
+    <text x="490" y="24" fill="#26332D" font-size="10">Marcador unidade</text>
+    <circle cx="620" cy="20" r="5" fill="#C62828" stroke="white" stroke-width="1.5"/>
+    <text x="630" y="24" fill="#26332D" font-size="10">Urgência / SAMU</text>
+    <circle cx="760" cy="20" r="4" fill="#1565C0" stroke="white" stroke-width="1.5"/>
+    <text x="770" y="24" fill="#26332D" font-size="10">Sua localização</text>
+  </g>
+
+  <!-- Bottom info -->
+  <line x1="40" y1="700" x2="1060" y2="700" stroke="#D0D9D3" stroke-width="1"/>
+  <text x="550" y="720" text-anchor="middle" fill="#4A5F53" font-size="10" font-family="monospace">VemSUS MVP — Wireframe de Navegação · Recife, PE · 2026 · Dados: Prefeitura do Recife — Dados Abertos</text>
+  <text x="550" y="735" text-anchor="middle" fill="#B0B8B4" font-size="9" font-family="monospace">Aplicativo responsivo: desktop (lista+mapa lado a lado) · tablet (alternável) · mobile (vertical, cards grandes)</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#008C45"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1565C0"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#C62828"/>
+    </marker>
+    <marker id="arrow-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#26332D"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#F57F17"/>
+    </marker>
+  </defs>
+</svg>

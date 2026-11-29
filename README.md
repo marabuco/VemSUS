@@ -1,34 +1,52 @@
-# VemSUS — backend Python + dados reais da Prefeitura do Recife
+# VemSUS
 
-```
-backend/   FastAPI: consome o CKAN, normaliza, georreferencia, busca e serve /api (+ o site buildado)
-frontend/  arquivos ALTERADOS do seu projeto Vite (src/services/api.ts, src/types.ts, src/data/mock.ts)
-deploy/    docker-compose + Caddy (HTTPS automático)
-docs/      FALHAS_CORRIGIDAS.md · DOMINIO_E_PUBLICACAO.md
-```
+Localizador de serviços do SUS no Recife. Frontend React + Vite + Tailwind + Leaflet (`frontend/`), dados dos Dados Abertos da
+Prefeitura. Dois jeitos de rodar a API (mesmo contrato, mesmos resultados):
 
-## Fluxo de dados
-`dados.recife.pe.gov.br` (CKAN `datastore_search`, resource `c960077b-…`) → paginação → agrupar linhas por CNES → validar/reparar lat‑lng → (se faltar) geocodificar via Nominatim → SQLite → `/api/units` → site.
-Equivalente ao seu curl, feito pelo servidor: `POST /api/3/action/datastore_search` com `Authorization: <CKAN_API_TOKEN>` e `{"resource_id": "...", "limit": 1000, "offset": N}`.
+| Modo | Onde | Quando usar |
+|---|---|---|
+| **Vercel / Node** (`frontend/api/`) | Vercel ou `pnpm dev:api` | Protótipo rápido, sem Docker nem Python. **Passo a passo: `docs/VERCEL.md`** |
+| **Python + Docker** (`backend/`, `deploy/`) | VPS com Caddy (HTTPS) | Produção com banco SQLite, geocodificação por endereço, sincronização diária |
 
-## Rodar local
-```bash
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env            # preencha CKAN_API_TOKEN e ADMIN_TOKEN
-uvicorn app.main:app --reload --port 8000
-curl localhost:8000/api/meta    # ready:true depois da 1ª sincronização
-pytest                          # 12 testes
-```
-Frontend: copie os 3 arquivos de `frontend/src/` por cima dos seus, aplique `frontend/vite.config.proxy-patch.md`, remova `VITE_RECIFE_API_TOKEN` e rode `npm run dev`.
-
-## API
-| Rota | Descrição |
+## Estrutura
+| Pasta | Conteúdo |
 |---|---|
-| `GET /api/units?q=&services=&type=&child=&lat=&lng=&limit=` | Busca com ranking; com `lat/lng` devolve `distanceKm` |
-| `GET /api/units/{id}` | Detalhe da unidade |
-| `GET /api/services` | Tags de serviço e tipos de unidade |
-| `GET /api/meta` | Fonte, licença ODbL, última sincronização, nº de unidades |
-| `GET /api/health` | Saúde do serviço |
-| `POST /api/admin/sync` · `GET /api/admin/diagnostico` | Header `X-Admin-Token`; forçam sincronização / mostram o que não foi reconhecido |
+| `frontend/` | Site (pnpm) + `api/` (funções para a Vercel). A busca e a distância rodam no navegador; a localização nunca vai ao servidor |
+| `backend/` | API FastAPI, sincronização com o CKAN, SQLite, testes, `scripts/explorar_portal.py` |
+| `deploy/` | `docker-compose.yml` + `Caddyfile` |
+| `docs/` | `GITHUB.md`, `VERCEL.md`, `DOMINIO_E_PUBLICACAO.md`, `FONTES_DE_DADOS.md`, `FALHAS_CORRIGIDAS.md`; `design/` = material de design (fora do site) |
+
+## Console: as linhas reais do portal chegam?
+```bash
+cd frontend && pnpm install
+pnpm check:data                 # Node: busca no portal e resume (unidades, tipos, coordenadas, colunas)
+cd ../backend && pip install -r requirements.txt
+python scripts/explorar_portal.py --descobrir     # Python: confere os 3 datasets, simula o sync, lista outros do grupo saúde
+```
+
+## Rodar localmente (sem Python)
+```bash
+cd frontend
+pnpm dev:api      # terminal 1: API em http://localhost:8000
+pnpm dev          # terminal 2: site em http://localhost:8443
+pnpm test:api     # 14 testes (paridade com o Python, CSV, fallback, rotas)
+pnpm typecheck && pnpm build
+```
+
+## Rodar localmente (com Python)
+```bash
+cd backend && cp .env.example .env            # preencha ADMIN_TOKEN (>= 16 caracteres)
+pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --port 8000     # sincroniza ao subir
+python -m pytest                               # 25 testes
+python scripts/gerar_golden.py                 # regenera frontend/tests/golden.json se mudar regras de normalização
+```
+
+## Publicar
+* Teste rápido na Vercel: `docs/VERCEL.md`.
+* VPS + domínio, URL temporária alternativa e checklist: `docs/DOMINIO_E_PUBLICACAO.md`.
+* Git, commits, Pull Requests e versões (SemVer): `docs/GITHUB.md`. Histórico de versões: `CHANGELOG.md`.
+* Antes de divulgar: `docs/FONTES_DE_DADOS.md` e `docs/FALHAS_CORRIGIDAS.md`.
+
+> O site sai com `noindex` (não aparece no Google). Para divulgar, troque `robots.index` para `true` em
+> `frontend/.figma/make/site.json`.

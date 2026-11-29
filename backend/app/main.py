@@ -67,6 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # --- limite de requisições por IP (só em memória; nenhum IP é gravado) e cabeçalhos de segurança
     hits: dict[str, deque] = defaultdict(deque)
+    sweep = [0]
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -77,12 +78,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             now, window = time.monotonic(), hits[ip]
             while window and now - window[0] > 60:
                 window.popleft()
+            sweep[0] += 1
+            if sweep[0] % 500 == 0:  # remove IPs inativos (senão o dicionário cresce para sempre)
+                for k in [k for k, w in hits.items() if k != ip and (not w or now - w[-1] > 60)]:
+                    del hits[k]
             if len(window) >= cfg.rate_limit_per_minute:
                 return JSONResponse({"detail": "Muitas requisições. Tente de novo em instantes."}, status_code=429)
             window.append(now)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
         response.headers["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=()"
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"  # a query pode conter a localização do usuário
@@ -139,7 +146,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         }
 
     def require_admin(x_admin_token: str | None = Header(default=None)):
-        if not cfg.admin_token or not x_admin_token or not secrets.compare_digest(x_admin_token, cfg.admin_token):
+        weak = not cfg.admin_token or len(cfg.admin_token) < 16 or cfg.admin_token.startswith("troque-")
+        if weak or not x_admin_token or not secrets.compare_digest(x_admin_token, cfg.admin_token):
             raise HTTPException(403, "Não autorizado.")
 
     @app.post("/api/admin/sync", dependencies=[Depends(require_admin)])
