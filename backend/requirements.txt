@@ -3,3 +3,4 @@ fastapi==0.165.0
 uvicorn[standard]==0.54.0
 httpx==0.28.1
 pydantic-settings==2.16.3
+psycopg[binary]==3.3.9   # só é importado se DATABASE_URL (PostgreSQL) estiver preenchida

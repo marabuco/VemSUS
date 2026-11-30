@@ -19,7 +19,10 @@ class Settings(BaseSettings):
     ckan_timeout_s: float = 30.0
 
     # --- Armazenamento / sincronização ---
-    database_path: str = "data/vemsus.db"
+    database_path: str = "data/vemsus.db"  # SQLite (padrão)
+    # Opcional: PostgreSQL. Se preenchido, vale no lugar do SQLite. Ex.: postgresql://usuario:senha@host:5432/banco?sslmode=require
+    # Contém senha: só em variável de ambiente, nunca no Git.
+    database_url: str = ""
     sync_on_startup: bool = True
     sync_interval_hours: int = 24
 
@@ -44,7 +47,8 @@ class Settings(BaseSettings):
     geocode_retry_days: int = 30
 
     # Tipos que existem no dataset mas não são unidades de atendimento
-    exclude_type_patterns: str = "academia da cidade"
+    # Categorias que NÃO são lugar de atendimento (separadas por vírgula, sem acento). "Conselhos de Saúde" são órgãos de participação.
+    exclude_type_patterns: str = "academia da cidade,conselhos de saude"
 
     @property
     def extra_resources(self) -> list[tuple[str, str]]:

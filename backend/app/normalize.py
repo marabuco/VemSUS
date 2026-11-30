@@ -5,7 +5,7 @@ import unicodedata
 from collections import Counter, defaultdict
 
 from .config import Settings
-from .geo import validate_coords
+from .geo import parse_coord, validate_coords
 
 NO_ADDRESS = "Informação não disponível na base oficial."
 
@@ -35,12 +35,19 @@ TYPE_RULES: list[tuple[str, re.Pattern]] = [
     ("SAMU", re.compile(r"\bsamu\b|atendimento movel")),
     ("UPA", re.compile(r"\bupa\b|pronto atend")),
     ("CAPS", re.compile(r"\bcaps\b|psicossocial")),
-    ("Maternidade", re.compile(r"maternidade")),
-    ("Hospital", re.compile(r"hospital")),
-    ("Policlínica", re.compile(r"policlinica")),
+    ("Maternidade", re.compile(r"maternidades?")),
+    ("Hospital", re.compile(r"hospita(l|is)")),  # o portal escreve "10|Hospitais"
+    ("Policlínica", re.compile(r"policlinicas?")),
     ("USF", re.compile(r"\busf\b|saude da familia|\besf\b")),
-    ("UBS", re.compile(r"\bubs\b|unidade basica|posto de saude")),
-    ("Centro Especializado", re.compile(r"especializad|\bceo\b|\bcer\b|\bcem\b")),
+    ("UBS", re.compile(r"\bubs\b|unidades? basicas?|posto de saude")),  # "2.1|Unidades Básicas de Saúde"
+    (
+        "Centro Especializado",
+        re.compile(
+            r"especializad|\bceo\b|\bcer\b|\bcem\b"
+            r"|centros? de referencia|reabilitacao|desenvolvimento infantil|\bsadt\b|apoio diagnostico"
+            r"|testagem e aconselhamento|\bcta\b"  # categorias 6.2.x, 6.3.x e 6.5 da taxonomia do portal
+        ),
+    ),
     ("Centro de Saúde", re.compile(r"centro de saude")),
 ]
 
@@ -52,6 +59,21 @@ def detect_unit_type(tipo_unidade: str, nome: str) -> tuple[str, bool]:
             if source and pattern.search(source):
                 return unit_type, True
     return "Centro de Saúde", False
+
+
+def resolve_unit_type(rows: list[dict], name: str) -> tuple[str, bool]:
+    """Tipo da unidade olhando TODAS as suas linhas, não só a primeira.
+
+    Uma unidade pode aparecer com categorias diferentes em linhas diferentes (ex.: "15.1|Aqui Tem Camisinha" e
+    "2.1|Unidades Básicas de Saúde"). Vale o tipo reconhecido de maior prioridade (a ordem de TYPE_RULES).
+    Para unidades de uma linha só, o resultado é o mesmo de detect_unit_type."""
+    order = {t: i for i, (t, _) in enumerate(TYPE_RULES)}
+    best: str | None = None
+    for r in rows:
+        unit_type, recognized = detect_unit_type(clean(r.get("tipo_unidade")), name)
+        if recognized and (best is None or order[unit_type] < order[best]):
+            best = unit_type
+    return (best, True) if best else ("Centro de Saúde", False)
 
 
 # ---------------------------------------------------------------- serviços
@@ -132,7 +154,8 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         "rows_skipped_no_name": 0,
         "rows_skipped_excluded_type": 0,
         "unmapped_type_values": Counter(),
-        "coords_fixed": 0,
+        "unmapped_type_samples": {},  # até 3 nomes por tipo não reconhecido: ajuda a decidir o que fazer com cada categoria
+        "coords_fixed": 0,  # unidades cujas coordenadas precisaram de correção de SINAL ou de ORDEM (lat/lng trocadas)
         "coords_invalid": 0,
         "units_only_in_extra": 0,
     }
@@ -152,9 +175,13 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         first = rows[0]
         name = clean(first.get("nome_oficial"))
         tipo_raw = clean(first.get("tipo_unidade"))
-        unit_type, recognized = detect_unit_type(tipo_raw, name)
+        unit_type, recognized = resolve_unit_type(rows, name)
         if not recognized:
-            diag["unmapped_type_values"][tipo_raw or "(vazio)"] += 1
+            label = tipo_raw or "(vazio)"
+            diag["unmapped_type_values"][label] += 1
+            samples = diag["unmapped_type_samples"].setdefault(label, [])
+            if len(samples) < 3:
+                samples.append(name)
 
         address = next((clean(r.get("endereco")) for r in rows if clean(r.get("endereco"))), "")
         neighborhood = next((clean(r.get("bairro")) for r in rows if clean(r.get("bairro"))), "")
@@ -163,7 +190,8 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         how_to = " ".join(_unique([clean(r.get("como_usar")) for r in rows]))
 
         service_texts = (
-            [clean(r.get("tipo_servico")) for r in rows]
+            [clean(r.get("tipo_unidade")) for r in rows]  # "5.5|Unidades de Vacinação", "3|Farmácias da Família"...
+            + [clean(r.get("tipo_servico")) for r in rows]
             + [clean(r.get("especialidade")) for r in rows]
             + [clean(r.get("servico")) for r in rows]  # coluna prevista no dicionário antigo do dataset
         )
@@ -173,9 +201,9 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         for r in rows:
             coords = validate_coords(settings, r.get("latitude"), r.get("longitude"))
             if coords:
-                raw_lat = r.get("latitude")
-                if str(raw_lat).strip().replace(",", ".") != str(coords[0]):
-                    diag["coords_fixed"] += 1
+                raw = (parse_coord(r.get("latitude")), parse_coord(r.get("longitude")))
+                if None in raw or abs(raw[0] - coords[0]) > 1e-6 or abs(raw[1] - coords[1]) > 1e-6:
+                    diag["coords_fixed"] += 1  # arredondar para 6 casas ou trocar vírgula por ponto NÃO é correção
                 break
         if not coords:
             diag["coords_invalid"] += 1
@@ -201,6 +229,7 @@ def normalize_records(records: list[dict], settings: Settings) -> tuple[list[dic
         )
 
     diag["unmapped_type_values"] = dict(diag["unmapped_type_values"].most_common(30))
+    diag["unmapped_type_samples"] = {k: v for k, v in diag["unmapped_type_samples"].items() if k in diag["unmapped_type_values"]}
     diag["units_by_type"] = dict(Counter(u["type"] for u in units).most_common())
     diag["units"] = len(units)
     return units, diag
