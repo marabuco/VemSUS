@@ -14,7 +14,7 @@ export function getConfig(env = process.env) {
     token: env.CKAN_API_TOKEN || '',
     pageSize: 1000,
     timeoutMs: 20000,
-    excludeTypePatterns: (env.EXCLUDE_TYPE_PATTERNS ?? 'academia da cidade').split(',').map((p) => fold(p)).filter(Boolean),
+    excludeTypePatterns: (env.EXCLUDE_TYPE_PATTERNS ?? 'academia da cidade,conselhos de saude').split(',').map((p) => fold(p)).filter(Boolean),
     geo: { minLat: -8.25, maxLat: -7.85, minLng: -35.1, maxLng: -34.8 }, // caixa que contém o Recife
     cacheTtlMs: 60 * 60 * 1000,
     // Opcional: "resource_id:Tipo,resource_id:Tipo" (datasets USF / Especializadas não têm a coluna tipo_unidade). Ver docs/FONTES_DE_DADOS.md
@@ -38,12 +38,13 @@ const TYPE_RULES = [
   ['SAMU', /\bsamu\b|atendimento movel/],
   ['UPA', /\bupa\b|pronto atend/],
   ['CAPS', /\bcaps\b|psicossocial/],
-  ['Maternidade', /maternidade/],
-  ['Hospital', /hospital/],
-  ['Policlínica', /policlinica/],
+  ['Maternidade', /maternidades?/],
+  ['Hospital', /hospita(l|is)/], // o portal escreve "10|Hospitais"
+  ['Policlínica', /policlinicas?/],
   ['USF', /\busf\b|saude da familia|\besf\b/],
-  ['UBS', /\bubs\b|unidade basica|posto de saude/],
-  ['Centro Especializado', /especializad|\bceo\b|\bcer\b|\bcem\b/],
+  ['UBS', /\bubs\b|unidades? basicas?|posto de saude/], // "2.1|Unidades Básicas de Saúde"
+  // categorias 6.2.x, 6.3.x e 6.5 da taxonomia do portal
+  ['Centro Especializado', /especializad|\bceo\b|\bcer\b|\bcem\b|centros? de referencia|reabilitacao|desenvolvimento infantil|\bsadt\b|apoio diagnostico|testagem e aconselhamento|\bcta\b/],
   ['Centro de Saúde', /centro de saude/],
 ];
 
@@ -52,6 +53,17 @@ export function detectUnitType(tipoUnidade, nome) {
     for (const [type, pattern] of TYPE_RULES) if (source && pattern.test(source)) return [type, true];
   }
   return ['Centro de Saúde', false];
+}
+
+/** Tipo da unidade olhando TODAS as suas linhas, não só a primeira: vale o tipo reconhecido de maior prioridade (ordem de TYPE_RULES). */
+export function resolveUnitType(rows, name) {
+  const order = new Map(TYPE_RULES.map(([t], i) => [t, i]));
+  let best = null;
+  for (const r of rows) {
+    const [type, recognized] = detectUnitType(clean(r.tipo_unidade), name);
+    if (recognized && (best === null || order.get(type) < order.get(best))) best = type;
+  }
+  return best ? [best, true] : ['Centro de Saúde', false];
 }
 
 const SERVICE_RULES = [
@@ -134,7 +146,7 @@ const first = (rows, field) => rows.map((r) => clean(r[field])).find(Boolean) ??
 
 export function normalizeRecords(records, cfg) {
   const groups = new Map();
-  const diag = { rows: records.length, rows_skipped_no_name: 0, rows_skipped_excluded_type: 0, unmapped_type_values: {}, coords_fixed: 0, coords_invalid: 0, units_only_in_extra: 0 };
+  const diag = { rows: records.length, rows_skipped_no_name: 0, rows_skipped_excluded_type: 0, unmapped_type_values: {}, unmapped_type_samples: {}, coords_fixed: 0, coords_invalid: 0, units_only_in_extra: 0 };
   for (const raw of records) {
     const row = rowKeys(raw);
     if (!clean(row.nome_oficial)) { diag.rows_skipped_no_name++; continue; }
@@ -149,12 +161,15 @@ export function normalizeRecords(records, cfg) {
     const head = rows[0];
     const name = clean(head.nome_oficial);
     const tipoRaw = clean(head.tipo_unidade);
-    const [type, recognized] = detectUnitType(tipoRaw, name);
+    const [type, recognized] = resolveUnitType(rows, name);
     if (!recognized) {
       const k = tipoRaw || '(vazio)';
       diag.unmapped_type_values[k] = (diag.unmapped_type_values[k] ?? 0) + 1;
+      const samples = (diag.unmapped_type_samples[k] ??= []); // até 3 nomes por tipo: ajuda a decidir o que fazer com a categoria
+      if (samples.length < 3) samples.push(name);
     }
     const serviceTexts = [
+      ...rows.map((r) => clean(r.tipo_unidade)), // "5.5|Unidades de Vacinação", "3|Farmácias da Família"...
       ...rows.map((r) => clean(r.tipo_servico)),
       ...rows.map((r) => clean(r.especialidade)),
       ...rows.map((r) => clean(r.servico)),
@@ -163,7 +178,9 @@ export function normalizeRecords(records, cfg) {
     for (const r of rows) {
       coords = validateCoords(cfg, r.latitude, r.longitude);
       if (coords) {
-        if (String(r.latitude).trim().replace(/,/g, '.') !== String(coords[0])) diag.coords_fixed++;
+        const raw = [parseCoord(r.latitude), parseCoord(r.longitude)];
+        // só conta correção de verdade (sinal ou ordem); arredondar para 6 casas ou trocar vírgula por ponto não é correção
+        if (raw[0] === null || raw[1] === null || Math.abs(raw[0] - coords[0]) > 1e-6 || Math.abs(raw[1] - coords[1]) > 1e-6) diag.coords_fixed++;
         break;
       }
     }
@@ -185,6 +202,9 @@ export function normalizeRecords(records, cfg) {
       before_visit: unique(rows.map((r) => clean(r.como_usar))).join(' ') || null,
     });
   }
+  const top = Object.entries(diag.unmapped_type_values).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  diag.unmapped_type_values = Object.fromEntries(top);
+  diag.unmapped_type_samples = Object.fromEntries(top.map(([k]) => [k, diag.unmapped_type_samples[k]]));
   const byType = {};
   for (const u of units) byType[u.type] = (byType[u.type] ?? 0) + 1;
   diag.units_by_type = Object.fromEntries(Object.entries(byType).sort((a, b) => b[1] - a[1]));

@@ -56,7 +56,11 @@ export default function MapView({ units, selectedUnit, userLocation, onSelectUni
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+          // O site envia "Referrer-Policy: no-referrer" (privacidade), e o OpenStreetMap BLOQUEIA (403 "Access blocked") tiles
+          // pedidos sem Referer. "origin" envia só https://seu-dominio/ (sem caminho nem parâmetros), apenas para as imagens do mapa.
+          referrerPolicy="origin"
         />
 
         {userLocation && (
