@@ -7,7 +7,7 @@
 -- com INSERT posicional, então NÃO acrescente nem reordene colunas dessas tabelas.
 --
 -- Fonte dos dados: CKAN dados.recife.pe.gov.br, resource c960077b-640c-4cbc-9fac-01be82bf54d9
---   "Rede de atenção à saúde no Recife" (ODbL) — uma linha por unidade x serviço.
+--   "Rede de atenção à saúde no Recife" (ODbL) — uma linha por unidade x serviço. O resource_id já mudou 1x: o backend acha o atual.
 -- Pipeline: CKAN -> [backend: agrupa por CNES, valida coordenadas, geocodifica] -> units
 --
 -- Princípios do produto: sem login, sem cadastro, sem dado pessoal.
@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS sync_log (
   units_saved INTEGER,
   without_geo INTEGER,
   error TEXT,
-  diagnostics TEXT                               -- JSON: tipos não reconhecidos, coordenadas corrigidas/inválidas...
+  diagnostics TEXT                               -- JSON: tipos não reconhecidos, coordenadas, units_by_type, fetched (datastore|datastore-atual|csv)
 );
 
 -- ---------------------------------------------------------------------
@@ -193,7 +193,7 @@ LEFT JOIN servico s ON s.nome = j.value;
 CREATE VIEW v_unidade AS
 SELECT id, cnes, name, type, address, COALESCE(neighborhood, '') AS neighborhood,
        phone, schedule, lat, lng, services,
-       before_visit AS beforeVisit, 'active' AS status,
+       before_visit AS beforeVisit, 'unknown' AS status,
        'official' AS dataSource, geo_source AS geoSource
 FROM units
 WHERE lat IS NOT NULL;
@@ -304,5 +304,5 @@ INSERT OR IGNORE INTO emergencia_contato (id, nome, numero, descricao) VALUES
 
 INSERT OR IGNORE INTO pagina_institucional (slug, titulo, conteudo_md) VALUES
  ('about',        'Sobre o VemSUS',  'Localizador de serviços do SUS no Recife. Iniciativa independente, não oficial. Dados da Prefeitura do Recife (ODbL).'),
- ('privacy',      'Privacidade',     'Sem cadastro, sem login. Não coletamos dados pessoais. A localização é usada apenas na sessão para achar unidades próximas.'),
+ ('privacy',      'Privacidade',     'Sem cadastro, sem login. Não coletamos dados pessoais. A localização é usada só no seu aparelho para achar unidades próximas e não é enviada ao servidor.'),
  ('how-it-works', 'Como funciona',   'Informe o que precisa, veja unidades compatíveis na lista ou no mapa e abra o detalhe da unidade.');
