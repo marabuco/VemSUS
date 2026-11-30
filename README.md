@@ -6,7 +6,7 @@ Prefeitura. Dois jeitos de rodar a API (mesmo contrato, mesmos resultados):
 | Modo | Onde | Quando usar |
 |---|---|---|
 | **Vercel / Node** (`frontend/api/`) | Vercel ou `pnpm dev:api` | Protótipo rápido, sem Docker nem Python. **Passo a passo: `docs/VERCEL.md`** |
-| **Python + Docker** (`backend/`, `deploy/`) | VPS com Caddy (HTTPS) | Produção com banco SQLite, geocodificação por endereço, sincronização diária |
+| **Python + Docker** (`backend/`, `deploy/`) | VPS com Caddy (HTTPS) | Produção com banco (SQLite, ou PostgreSQL opcional), geocodificação por endereço, sincronização diária |
 
 ## Estrutura
 | Pasta | Conteúdo |
@@ -38,13 +38,14 @@ pnpm typecheck && pnpm build
 cd backend && cp .env.example .env            # preencha ADMIN_TOKEN (>= 16 caracteres)
 pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --port 8000     # sincroniza ao subir
-python -m pytest                               # 25 testes
+python -m pytest                               # SQLite (padrão); com TEST_DATABASE_URL=postgresql://... roda a mesma suíte no Postgres
 python scripts/gerar_golden.py                 # regenera frontend/tests/golden.json se mudar regras de normalização
 ```
 
 ## Publicar
 * Teste rápido na Vercel: `docs/VERCEL.md`.
 * VPS + domínio, URL temporária alternativa e checklist: `docs/DOMINIO_E_PUBLICACAO.md`.
+* Banco: SQLite é o padrão; PostgreSQL é opcional (`DATABASE_URL`): `docs/POSTGRES.md`.
 * Git, commits, Pull Requests e versões (SemVer): `docs/GITHUB.md`. Histórico de versões: `CHANGELOG.md`.
 * Antes de divulgar: `docs/FONTES_DE_DADOS.md` e `docs/FALHAS_CORRIGIDAS.md`.
 

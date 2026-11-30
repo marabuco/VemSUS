@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import Settings, get_settings
-from .db import Database
+from .db import Database, PostgresDatabase, open_database
 from .search import public_unit, search_units
 from .sync import run_sync
 
@@ -28,11 +28,13 @@ SERVICE_TAGS = [
 
 
 class State:
-    db: Database
+    db: Database | PostgresDatabase
     units: list[dict] = []
+    last_ok: dict | None = None
 
     def reload(self) -> None:
         self.units = self.db.all_units()
+        self.last_ok = self.db.last_sync(only_ok=True)  # /api/meta lê da memória: nada de ida e volta ao banco por requisição
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -47,7 +49,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        state.db = Database(cfg.database_path)
+        state.db = open_database(cfg)
         state.reload()
         tasks = []
         if cfg.sync_on_startup:
@@ -132,7 +134,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/api/meta")
     def meta():
-        last = state.db.last_sync(only_ok=True)
+        last = state.last_ok
         return {
             "source": "Prefeitura do Recife — Portal de Dados Abertos",
             "dataset": "Rede de atenção à saúde no Recife",
@@ -159,7 +161,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/admin/diagnostico", dependencies=[Depends(require_admin)])
     def diagnostico():
         """Mostra o que o normalizador não reconheceu (valores de tipo_unidade, coordenadas inválidas...)."""
-        return state.db.last_sync() or {}
+        return {**(state.db.last_sync() or {}), "banco": state.db.kind}  # sqlite | postgresql
 
     static = Path(cfg.static_dir).resolve() if cfg.static_dir else None
     if static and static.is_dir():

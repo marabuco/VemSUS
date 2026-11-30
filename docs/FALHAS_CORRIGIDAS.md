@@ -56,6 +56,16 @@
 | 40 | Duas implementações podem divergir | Site mostraria unidades diferentes conforme a hospedagem | `tests/golden.json` gerado pelo Python (29 linhas de borda) e conferido campo a campo pelo JS |
 | 41 | Não havia como saber, antes de publicar, se as linhas reais chegam | Descobrir só com o site no ar | `pnpm check:data`, `explorar_portal.py` e `/api/diagnostico` |
 
+## Primeiro diagnóstico real e o mapa (quinta passada)
+| # | Falha encontrada | Risco | Correção |
+|---|---|---|---|
+| 42 | O mapa mostrava só tiles "403 Access blocked" | O mapa integrado não funcionava: o site envia `Referrer-Policy: no-referrer` e o OpenStreetMap **bloqueia** tiles sem Referer | `referrerPolicy="origin"` só nas imagens do mapa (envia apenas `https://dominio/`); URL de tiles sem subdomínio `{s}` |
+| 43 | 247 de 333 unidades (74%) rotuladas "Centro de Saúde" | Rótulo falso: pontos de camisinha, testagem, vacinação etc. apareciam como centros de saúde | Plurais ("Hospitais", "Unidades Básicas"), tipo decidido por **todas** as linhas, centros de referência/reabilitação/NDI/SADT/CTA como "Centro Especializado"; testes com os valores reais |
+| 44 | `coords_fixed` = 333 de 333 | O diagnóstico escondia as correções reais de coordenada | Conta só correção de sinal ou de ordem (lat/lng trocadas) |
+| 45 | "Conselhos de Saúde" apareciam como unidade de atendimento | Órgãos de participação listados como lugar para buscar cuidado | Excluídos por padrão (configurável com `EXCLUDE_TYPE_PATTERNS`) |
+| 46 | O diagnóstico listava categorias não reconhecidas sem dizer que lugares eram | Decidir o que fazer com 182 pontos sem ver os nomes | `unmapped_type_samples`: até 3 nomes por categoria |
+| 47 | O nome da categoria ("Unidades de Vacinação", "Farmácias da Família") não alimentava os serviços | Unidades sem a tag de serviço óbvia | O texto de `tipo_unidade` entra na detecção de serviços |
+
 ## Verificado nesta revisão
 * O dataset existe no portal (CKAN 2.11, licença ODbL) e o `resource_id` do código é o correto.
 * As **17 colunas** do dicionário de dados do portal batem com as que `normalize.py` lê (`tipo_unidade, nome_oficial, rpa, distrito_sanitario, microregiao, cnes, cod_nat, tipo_servico, endereço, bairro, fone, especialidade, como_usar, horario, ordem, latitude, longitude`).

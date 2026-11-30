@@ -36,6 +36,34 @@ ROWS = list(SAMPLE) + [
     {"Tipo Unidade": "Hospital", "Nome Oficial": "Hospital Chaves Estranhas", "CNES": 2500013, "ENDEREÇO ": "Rua V, 11", "Bairro": "K", "Latitude": -8.0100, "Longitude": -34.9200},
 ]
 
+# Categorias REAIS de tipo_unidade do portal (diagnóstico de 29/11/2026, taxonomia "código|nome"). Nomes das unidades inventados.
+TIPOS_REAIS = [
+    "10|Hospitais", "12|Vigilância Zoonoses", "13.1|Conselhos de Saúde", "13.2|Centro de Orientação ao Viajante",
+    "15.1|Aqui Tem Camisinha", "15.2|Testagem", "16|Insuficiência Respiratória", "2.1|Unidades Básicas de Saúde",
+    "2.3|Consultório na Rua", "2.4|Programa Mãe Coruja", "2.5|Unidades de Cuidados Integrais", "3|Farmácias da Família",
+    "4.3|Serviço Odontológico de Urgência", "5.5|Unidades de Vacinação - Influenza", "6.2.2|Central de Reabilitação",
+    "6.2.5|Núcleo de Desenvolvimento Infantil (NDI)", "6.3.1|Centros de Referência para hipertensão e diabetes",
+    "6.3.2|Centro de Testagem e Aconselhamento em DST/AIDS - CTA", "6.3.3|Centro de Atendimento a mulher vítima de violência",
+    "6.3.5|Centro de Referência em Saúde do Trabalhador", "6.3|Centros de Referência", "6.4|Ambulatórios",
+    "6.5|Serviço de Apoio Diagnóstico e Terapêutico (SADT)",
+]
+for i, tipo in enumerate(TIPOS_REAIS):
+    ROWS.append(row(tipo_unidade=tipo, nome_oficial=f"Ponto {tipo.split('|')[0]} n{i}", cnes=3100000 + i, endereco=f"Rua Real, {i}",
+                    bairro="Boa Vista", tipo_servico="", especialidade="", latitude=-8.0500 - i / 10000, longitude=-34.9000))
+# mais de 3 unidades da mesma categoria sem tipo próprio: o diagnóstico guarda só 3 nomes de amostra
+for i in range(5):
+    ROWS.append(row(tipo_unidade="15.1|Aqui Tem Camisinha", nome_oficial=f"Ponto camisinha {i}", cnes=3200000 + i, endereco=f"Rua C, {i}",
+                    bairro="Santo Amaro", tipo_servico="", especialidade="", latitude=-8.0600, longitude=-34.8800))
+# a MESMA unidade com categorias diferentes em linhas diferentes: vale o tipo reconhecido (UBS), não o da primeira linha
+for tipo in ("15.1|Aqui Tem Camisinha", "2.1|Unidades Básicas de Saúde"):
+    ROWS.append(row(tipo_unidade=tipo, nome_oficial="Unidade Beira Mar", cnes=3300001, endereco="Rua M, 1", bairro="Pina",
+                    tipo_servico="", especialidade="", latitude=-8.0900, longitude=-34.8800))
+# coordenadas: só sinal/ordem trocados contam como "corrigidas"; muitas casas decimais, vírgula e números normais, não
+for j, (lat, lng) in enumerate([("-8.0476123456", "-34.9012345678"), ("-8,0476", "-34,9012"), (-8.0476, -34.9012),
+                                (8.0476, 34.9012), (-34.9012, -8.0476)]):
+    ROWS.append(row(tipo_unidade="USF", nome_oficial=f"USF Coord {j}", cnes=3400000 + j, endereco=f"Rua K, {j}", bairro="Casa Amarela",
+                    tipo_servico="", especialidade="", latitude=lat, longitude=lng))
+
 cfg = Settings(_env_file=None)
 units, diag = normalize_records(ROWS, cfg)
 expected = sorted((public_unit(u) for u in units if u["lat"] is not None), key=lambda u: u["name"])
@@ -43,7 +71,7 @@ out = {
     "rows": ROWS,
     "expected_units": expected,
     "expected_diag": {k: diag[k] for k in ("rows", "rows_skipped_no_name", "rows_skipped_excluded_type", "coords_fixed",
-                                          "coords_invalid", "unmapped_type_values", "units_by_type", "units")},
+                                          "coords_invalid", "unmapped_type_values", "unmapped_type_samples", "units_by_type", "units")},
     "unlocated_ids": sorted(u["id"] for u in units if u["lat"] is None),
 }
 dest = Path(__file__).resolve().parent.parent.parent / "frontend" / "tests" / "golden.json"

@@ -1,10 +1,11 @@
 # Banco de dados — VemSUS
 
-Banco **SQLite** do VemSUS, com os dados abertos da Prefeitura do Recife (rede de atenção à saúde). O arquivo do banco é gerado em `backend/data/vemsus.db`.
+Banco do VemSUS, com os dados abertos da Prefeitura do Recife (rede de atenção à saúde). O padrão é **SQLite** (arquivo em `backend/data/vemsus.db`); **PostgreSQL** é opcional (`DATABASE_URL`, veja [`docs/POSTGRES.md`](../docs/POSTGRES.md)).
 
 **Navegação rápida**
 
 - [`vemsus_schema_sqlite.sql`](vemsus_schema_sqlite.sql): script único com tabelas, índices, views e dados iniciais
+- [`vemsus_schema_postgres.sql`](vemsus_schema_postgres.sql): a mesma modelagem em PostgreSQL (opcional)
 - [`MODELO_DADOS.md`](MODELO_DADOS.md): diagrama ER, origem de cada coluna e garantias do banco
 - [Como executar](#como-executar)
 - [Tabelas](#tabelas) · [Views](#views) · [Dados iniciais](#dados-iniciais-seed)
@@ -39,10 +40,51 @@ SELECT count(*) FROM tipo_unidade;   -- 10
 SELECT * FROM v_meta;                -- fonte e licença (0 unidades até a 1ª sincronização)
 ```
 
+Depois da 1ª sincronização, para ver se as **linhas reais** do portal chegaram e por onde:
+
+```sql
+SELECT id, ok, units_saved, without_geo,
+       json_extract(diagnostics, '$.fetched.via')       AS obtido_por,   -- datastore | datastore-atual | csv
+       json_extract(diagnostics, '$.units_by_type')     AS por_tipo,
+       json_extract(diagnostics, '$.unmapped_type_values') AS tipos_nao_reconhecidos
+FROM sync_log ORDER BY id DESC LIMIT 1;
+```
+
 > **Rodar o script é opcional.** O backend cria `units`, `geocode_cache` e `sync_log` sozinho ao iniciar. O script acrescenta as tabelas de domínio, as views e os dados iniciais, e serve como documentação e entrega do modelo.
 > Se o banco já existir, o `CREATE TABLE IF NOT EXISTS` **não altera** tabelas já criadas. Em desenvolvimento, para recriar do zero, apague `backend/data/vemsus.db` e rode o script de novo (o backend recarrega as unidades na próxima sincronização).
 
 ---
+
+## PostgreSQL (opcional)
+
+Mesmo modelo, mesmos nomes e mesmo seed, em [`vemsus_schema_postgres.sql`](vemsus_schema_postgres.sql). Idempotente; PostgreSQL 13+ (testado no 16); sem extensões.
+
+```bash
+psql "$DATABASE_URL" -f database/vemsus_schema_postgres.sql
+# sem psql:
+python -c "import psycopg,os; c=psycopg.connect(os.environ['DATABASE_URL'],autocommit=True); c.execute(open('database/vemsus_schema_postgres.sql',encoding='utf-8').read()); print('ok')"
+```
+
+| SQLite | PostgreSQL |
+|---|---|
+| `INTEGER` 0/1 para sim/não | `boolean` |
+| `TEXT` com JSON (`json_valid`, `json_each`) | `jsonb` (`jsonb_typeof`, `jsonb_array_elements_text`) |
+| Datas em `TEXT` | `timestamptz` |
+| `AUTOINCREMENT` | `GENERATED ALWAYS AS IDENTITY` |
+| `INSERT OR IGNORE` | `INSERT ... ON CONFLICT DO NOTHING` |
+| `sum(condição)` nas views | `count(*) FILTER (WHERE condição)` |
+| Chave estrangeira só com `PRAGMA foreign_keys = ON` | **Sempre aplicada** |
+
+Como no SQLite, o backend cria `units`, `geocode_cache` e `sync_log` sozinho; para ter as restrições (`CHECK`, chave estrangeira), aplique o script **antes** da primeira subida.
+Diagnóstico da última sincronização em Postgres:
+
+```sql
+SELECT id, ok, units_saved, without_geo,
+       diagnostics->'fetched'->>'via'     AS obtido_por,
+       diagnostics->'units_by_type'       AS por_tipo,
+       diagnostics->'unmapped_type_values' AS tipos_nao_reconhecidos
+FROM sync_log ORDER BY id DESC LIMIT 1;
+```
 
 ## Tabelas
 
@@ -100,9 +142,15 @@ A partir da [linha 224](vemsus_schema_sqlite.sql#L224), o script carrega: 1 font
 
 - As tabelas `units`, `geocode_cache` e `sync_log` têm as **mesmas colunas, na mesma ordem** do [`backend/app/db.py`](../backend/app/db.py). O backend grava com `INSERT` posicional, então **não acrescente nem reordene colunas** dessas tabelas.
 - A busca com ranking, a distância (haversine) e a remoção de acentos ficam no Python ([`backend/app/search.py`](../backend/app/search.py)). O SQLite não tem essas funções, então o script não as define.
+- `v_unidade.status` é sempre `'unknown'`, igual à API: a base oficial não informa se a unidade está funcionando hoje.
+- **Modo Vercel** (`frontend/api/`): não usa este banco e não geocodifica. Detalhes em [`MODELO_DADOS.md`](MODELO_DADOS.md#quem-usa-este-banco).
+- **Datasets complementares** (`CKAN_EXTRA_RESOURCES`: USF, Especializadas) são unidos por CNES antes de gravar em `units`: o esquema não muda.
+- Os testes `backend/tests/test_database_schema.py` (SQLite) e `test_database_schema_postgres.py` (PostgreSQL) mantêm os scripts e o `db.py` em sincronia; `test_database_contract.py` garante que os dois bancos se comportam igual. Rodam no CI.
 - O modelo original em PostgreSQL separava `unidade` e `unidade_servico`. Aqui, `units` corresponde a `unidade`, e a view `v_unidade_servico` faz o papel de `unidade_servico`.
 
 ## Boas práticas
+
+- Ao alterar o modelo, altere **os dois scripts** (SQLite e PostgreSQL); os testes comparam o seed e as restrições entre eles.
 
 - Nunca commite o arquivo `backend/data/vemsus.db` (já está no `.gitignore`); ele se reconstrói pela sincronização.
 - Ao alterar o script, atualize também o [`MODELO_DADOS.md`](MODELO_DADOS.md).

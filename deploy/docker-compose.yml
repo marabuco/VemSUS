@@ -9,6 +9,23 @@ services:
       DATABASE_PATH: /data/vemsus.db
     volumes: [ "vemsus-data:/data" ]
     restart: unless-stopped
+  # OPCIONAL: PostgreSQL no próprio servidor. Só sobe com:  docker compose --profile postgres up -d --build
+  # Exige POSTGRES_PASSWORD e, em backend/.env:  DATABASE_URL=postgresql://vemsus:MESMA_SENHA@postgres:5432/vemsus
+  # (sem o profile, o app usa SQLite). O app reinicia sozinho (restart) até o Postgres ficar pronto.
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: vemsus
+      POSTGRES_DB: vemsus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vemsus -d vemsus"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
   caddy:
     image: caddy:2
     ports: [ "80:80", "443:443" ]
@@ -16,4 +33,4 @@ services:
     volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data" ]
     depends_on: { app: { condition: service_healthy } }
     restart: unless-stopped
-volumes: { vemsus-data: {}, caddy-data: {} }
+volumes: { vemsus-data: {}, caddy-data: {}, pgdata: {} }

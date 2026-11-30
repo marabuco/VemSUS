@@ -77,7 +77,7 @@ Abra `https://SEU-ENDERECO.vercel.app/api/diagnostico`. O que você quer ver:
 | Campo | Esperado |
 |---|---|
 | `conseguiu_linhas_reais` | `true` |
-| `obtido_por.via` | `datastore` (normal), `datastore-atual` (o ID mudou, tudo bem) ou `csv` (datastore fora, tudo bem) |
+| `obtido_por.via` | `datastore`, `datastore-atual` (o ID mudou) ou `csv` (o datastore não respondeu; é o que ocorreu no primeiro teste real, e funciona) |
 | `colunas.faltando` | `[]` |
 | `diagnostico.units` / `units_by_type` | dezenas ou centenas de unidades; confira se USF, UPA, Hospital etc. fazem sentido |
 | `diagnostico.unmapped_type_values` | tipos que o app não reconheceu (viram "Centro de Saúde"); se tiver muitos, me envie |
@@ -123,6 +123,8 @@ faça **Redeploy** e confira que `units_only_in_extra` é maior que 0. Detalhes 
 | Build falha com "Variáveis com cara de segredo" | Uma variável `VITE_…TOKEN` foi criada | Apague-a: tudo com `VITE_` vira público no navegador |
 | Erro 404 em `/api/...` | Root Directory não é `frontend` | Passo 2, item 3; depois **Redeploy** |
 | Mudei variáveis e nada mudou | Variáveis só valem em novos deploys | **Deployments › … › Redeploy** |
+| O mapa mostra quadrados "403 Access blocked" | O OpenStreetMap bloqueia tiles sem Referer; o site envia `no-referrer` | Já corrigido no `MapView` (`referrerPolicy="origin"`). Se persistir, abra o DevTools › Network, clique num tile e confira se existe o cabeçalho `Referer`. O OSM é para uso leve: para muito tráfego, use um provedor de tiles próprio |
+| Quase todas as unidades aparecem como "Centro de Saúde" | Categorias do portal sem tipo próprio (camisinha, testagem...) | Veja `docs/FONTES_DE_DADOS.md` (tabela de categorias) e `unmapped_type_samples` em `/api/diagnostico` |
 
 ## Variáveis de ambiente (todas opcionais; sem `VITE_`)
 | Nome | Padrão | Uso |
@@ -132,4 +134,4 @@ faça **Redeploy** e confira que `units_only_in_extra` é maior que 0. Detalhes 
 | `CKAN_DATASET_SLUG` | `rede-de-atencao-a-saude-no-recife` | Usado para achar o recurso atual se o ID mudar |
 | `CKAN_API_TOKEN` | vazio | Token do portal, só se ele passar a exigir |
 | `CKAN_EXTRA_RESOURCES` | vazio | `id:Tipo,id:Tipo` dos datasets USF / Especializadas |
-| `EXCLUDE_TYPE_PATTERNS` | `academia da cidade` | Tipos a ignorar (separados por vírgula) |
+| `EXCLUDE_TYPE_PATTERNS` | `academia da cidade,conselhos de saude` | Categorias a ignorar (texto do `tipo_unidade`, sem acento, separadas por vírgula). Para esconder também os pontos de camisinha e testagem: `academia da cidade,conselhos de saude,aqui tem camisinha,15.2\|testagem` |
