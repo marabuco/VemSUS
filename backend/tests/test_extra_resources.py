@@ -4,7 +4,7 @@ import json
 
 import httpx
 
-from app.db import Database
+from app.db import open_database
 from app.sync import run_sync
 
 from .conftest import SAMPLE, row
@@ -38,7 +38,7 @@ def test_extra_aplica_tipo_une_por_cnes_e_conta_novas(settings):
     dup = usf_row()
     dup.update(nome_oficial="USF Alto do Céu", cnes=2400001, tipo_servico="Saúde da criança")  # mesma unidade do principal
     t = multi_transport({MAIN: SAMPLE, USF: [usf_row(), dup]})
-    db = Database(settings.database_path)
+    db = open_database(settings)
     res = asyncio.run(run_sync(settings, db, ckan_transport=t))
     assert res["ok"]
     by_cnes = {u["cnes"]: u for u in db.all_units()}
@@ -53,7 +53,7 @@ def test_extra_fora_do_ar_nao_derruba_o_sync(settings):
     settings.ckan_extra_resources = f"{USF}:USF,{ESPEC}:Centro Especializado"
     t = multi_transport({MAIN: SAMPLE, USF: 500, ESPEC: [row(nome_oficial="CEM X", cnes=2488888, endereco="Rua Y",
                                                              bairro="B", latitude=-8.05, longitude=-34.9)]})
-    db = Database(settings.database_path)
+    db = open_database(settings)
     settings.ckan_timeout_s = 2
     res = asyncio.run(run_sync(settings, db, ckan_transport=t))
     assert res["ok"]
@@ -82,7 +82,7 @@ def test_resource_id_mudou_o_app_acha_o_atual(settings):
             return httpx.Response(404, json={"success": False})  # id antigo: não existe mais
         return httpx.Response(200, json={"success": True, "result": {"records": SAMPLE, "total": len(SAMPLE)}})
 
-    db = Database(settings.database_path)
+    db = open_database(settings)
     res = asyncio.run(run_sync(settings, db, ckan_transport=httpx.MockTransport(handler)))
     assert res["ok"]
     assert db.last_sync()["diagnostics"]["resource_id_used"] == novo
@@ -94,7 +94,7 @@ def test_resource_id_mudou_e_dataset_sem_alternativa_mantem_snapshot(settings):
             return httpx.Response(200, json={"success": True, "result": {"resources": []}})
         return httpx.Response(404, json={"success": False})
 
-    db = Database(settings.database_path)
+    db = open_database(settings)
     res = asyncio.run(run_sync(settings, db, ckan_transport=httpx.MockTransport(handler)))
     assert not res["ok"]
 
@@ -134,7 +134,7 @@ def csv_handler(url=CSV_URL, payload=None, datastore_status=404):
 
 
 def test_datastore_fora_usa_o_arquivo_csv_em_latin1_com_ponto_e_virgula(settings):
-    db = Database(settings.database_path)
+    db = open_database(settings)
     res = asyncio.run(run_sync(settings, db, ckan_transport=csv_handler()))
     assert res["ok"]
     diag = db.last_sync()["diagnostics"]
@@ -146,7 +146,7 @@ def test_datastore_fora_usa_o_arquivo_csv_em_latin1_com_ponto_e_virgula(settings
 
 
 def test_csv_de_host_estranho_e_recusado(settings):
-    db = Database(settings.database_path)
+    db = open_database(settings)
     res = asyncio.run(run_sync(settings, db, ckan_transport=csv_handler(url="https://evil.example.com/a.csv")))
     assert not res["ok"]
 

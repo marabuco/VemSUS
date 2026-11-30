@@ -1,3 +1,5 @@
+import os
+
 import httpx
 import pytest
 
@@ -41,9 +43,23 @@ SAMPLE = [
 ]
 
 
+TEST_PG = os.environ.get("TEST_DATABASE_URL", "")  # ex.: postgresql://postgres:postgres@localhost:5432/postgres
+
+
+def reset_postgres(url: str) -> None:
+    """Banco de TESTE descartável: apaga tudo. NUNCA aponte TEST_DATABASE_URL para um banco de verdade."""
+    import psycopg
+
+    with psycopg.connect(url, autocommit=True) as conn:
+        conn.execute("DROP SCHEMA public CASCADE")
+        conn.execute("CREATE SCHEMA public")
+
+
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(database_path=str(tmp_path / "t.db"), sync_on_startup=False, sync_interval_hours=0,
+    if TEST_PG:
+        reset_postgres(TEST_PG)
+    return Settings(database_path=str(tmp_path / "t.db"), database_url=TEST_PG, sync_on_startup=False, sync_interval_hours=0,
                     static_dir=None, geocode_enabled=True, _env_file=None)
 
 

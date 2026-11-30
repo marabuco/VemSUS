@@ -1,7 +1,7 @@
 import asyncio
 
 from app.ckan import fetch_all_records
-from app.db import Database
+from app.db import open_database
 from app.geo import validate_coords
 from app.normalize import detect_services, detect_unit_type, fold, normalize_records
 from app.sync import run_sync
@@ -60,7 +60,7 @@ def test_pagination_and_auth_header(settings):
 
 
 def test_sync_geocodes_missing_and_keeps_last_good_snapshot(settings):
-    db = Database(settings.database_path)
+    db = open_database(settings)
     geo_calls = []
     r = asyncio.run(run_sync(settings, db, ckan_transport(SAMPLE), nominatim_transport(calls=geo_calls)))
     assert r["ok"] and r["geocoded"] >= 1
@@ -83,6 +83,6 @@ def test_sync_geocodes_missing_and_keeps_last_good_snapshot(settings):
 
 
 def test_geocoder_result_outside_recife_is_rejected(settings):
-    db = Database(settings.database_path)
+    db = open_database(settings)
     r = asyncio.run(run_sync(settings, db, ckan_transport(SAMPLE), nominatim_transport(lat="-23.55", lon="-46.63")))
     assert r["ok"] and by_id(db.all_units())["cnes-2400004"]["lat"] is None
