@@ -48,6 +48,37 @@ Onde isso entrou no produto:
 2. **Modo Vercel** (`frontend/api/_lib/vemsus.js`): a mesma cadeia em JavaScript.
 3. **Console:** `explorar_portal.py` (Python) e `pnpm check:data` (Node) mostram colunas, tipos, coordenadas e o resultado final.
 
+## O que o portal real devolveu (primeiro diagnóstico na Vercel, 29/11/2026)
+`/api/diagnostico` confirmou que **as linhas reais chegam**: 1.051 linhas → 333 unidades, 17 colunas esperadas, nenhuma faltando,
+0 unidades sem coordenada válida. Os dados vieram por `csv` (o `datastore_search` não respondeu a partir da Vercel; o caminho do
+arquivo existe justamente para isso e funcionou).
+
+**O achado que mudou a classificação:** `tipo_unidade` vem como `código|nome` ("2.1|Unidades Básicas de Saúde") e **247 das 333
+unidades (74%) caíam no rótulo genérico "Centro de Saúde"**. Corrigido o que era inequívoco (plurais como "Hospitais" e "Unidades
+Básicas", tipo decidido por todas as linhas da unidade, e centros de referência, reabilitação, NDI, SADT e CTA como "Centro
+Especializado"), o restante é decisão de produto:
+
+| Categoria real do portal | Unidades | Hoje | Decisão |
+|---|---|---|---|
+| `13.1\|Conselhos de Saúde` | 9 | **Fora por padrão** (são órgãos de participação, não lugar de atendimento) | Para mostrar: `EXCLUDE_TYPE_PATTERNS=academia da cidade` |
+| `15.1\|Aqui Tem Camisinha` | 148 | "Centro de Saúde" genérico | **Pede decisão** (abaixo) |
+| `15.2\|Testagem` | 34 | "Centro de Saúde" genérico | **Pede decisão** (abaixo) |
+| `5.5\|Unidades de Vacinação - Influenza` | 15 | Genérico, com o serviço Vacinação | Aceitável |
+| `3\|Farmácias da Família`, `4.3\|Serviço Odontológico de Urgência`, `2.3\|Consultório na Rua`, `2.4\|Programa Mãe Coruja`, `2.5\|Unidades de Cuidados Integrais`, `16\|Insuficiência Respiratória`, `12\|Vigilância Zoonoses`, `13.2\|Centro de Orientação ao Viajante`, `6.3.3\|Centro de Atendimento a mulher vítima de violência`, `6.4\|Ambulatórios` | 1 a 3 cada | Genérico (alguns ganham serviço pelo nome da categoria) | Aceitável |
+
+Os 182 pontos de camisinha e testagem são **55% das unidades** e não são "centros de saúde". Opções:
+1. **Esconder por enquanto (rápido, sem código):** na Vercel, `EXCLUDE_TYPE_PATTERNS=academia da cidade,conselhos de saude,aqui tem camisinha,15.2|testagem`
+   (use o `15.2|` na testagem: só `testagem` esconderia também o CTA, que é unidade de verdade). No backend Python é a mesma variável.
+2. **Criar um tipo próprio** ("Ponto de atendimento") e uma tag de serviço (Preservativos e testagem de IST): mantém a informação
+   útil, mas mexe em frontend, API, banco e testes. É o caminho certo se esses pontos forem um objetivo do produto.
+3. **Deixar como está:** não recomendo, porque a lista fica dominada por pontos rotulados como "Centro de Saúde".
+
+Antes de decidir, veja **que lugares são** esses pontos: `/api/diagnostico` agora traz `unmapped_type_samples` (até 3 nomes por
+categoria não reconhecida).
+
+`coords_fixed` agora conta só correção de verdade (sinal ou latitude/longitude trocadas). Antes marcava 333 de 333 porque
+comparava o texto com o número arredondado.
+
 ## Limite desta verificação
-Não consegui baixar as linhas reais do portal (meu ambiente não o alcança). Conferi esquema, IDs e a página do recurso; o
-conteúdo (valores de `tipo_unidade`, qualidade dos endereços) só se confirma no primeiro sync real, pelo diagnóstico.
+Os valores de `tipo_unidade` acima vêm do diagnóstico real do portal, mas as **linhas em si** (nomes, endereços) eu só conheço pelos
+números do diagnóstico. A qualidade dos endereços e o que cada categoria contém só se confirma olhando os nomes de amostra.
